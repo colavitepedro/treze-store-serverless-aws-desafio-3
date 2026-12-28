@@ -10,7 +10,7 @@ if (account !== undefined && !/^\d{12}$/.test(String(account))) {
   throw new Error("A conta AWS deve ter exatamente 12 dígitos.");
 }
 
-new TrezeCommerceStack(app, "TrezeCommerceStack", {
+new TrezeCommerceStack(app, "TrezeAgenteCompras", {
   env: {
     ...(account ? { account: String(account) } : {}),
     region: String(region),

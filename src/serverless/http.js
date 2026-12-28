@@ -123,7 +123,10 @@ export function createHttpHandler({
           data: await assistant.chat(products, {
             ownerId,
             sessionId: body.sessionId,
+            cartId: body.cartId,
             message: body.message,
+            confirm: body.confirm,
+            contact: body.contact,
           }),
         });
       }
@@ -277,9 +280,7 @@ export async function handler(event) {
       const allowedOrigins = (process.env.ALLOWED_ORIGINS ?? "")
         .split(",")
         .filter(Boolean);
-      const assistant = await createAssistantFromEnv({
-        documentClient: client,
-      });
+      const assistant = await createAssistantFromEnv();
       return createCatalogRuntime({
         loadCatalog: await createDynamoCatalogLoader({ client }),
         ttlSeconds: catalogTtlSeconds(process.env.CATALOG_CACHE_TTL_SECONDS),

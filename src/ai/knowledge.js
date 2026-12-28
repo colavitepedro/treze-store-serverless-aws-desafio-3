@@ -26,8 +26,8 @@ export const STORE_RULES = [
   },
   {
     id: "dados",
-    title: "Dados pedidos no checkout",
-    text: "Para finalizar o pedido, a loja pede nome completo, e-mail e telefone. A observação é opcional.",
+    title: "Como finalizar e que dados a loja pede",
+    text: "Dá para finalizar pela conversa com o atendimento ou pela página de checkout. Nos dois casos a loja pede nome completo, e-mail e telefone, e a observação é opcional.",
   },
   {
     id: "sem-informacao",

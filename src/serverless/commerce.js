@@ -27,6 +27,8 @@ export function serializeCart(cart) {
   };
 }
 
+export const orderIdFor = (ownerId, key) => `ord_${hash(`${ownerId}:${key}`)}`;
+
 export const orderNumberFor = (id) =>
   String(id).replace(/^ord_/, "").slice(0, 8).toUpperCase();
 
@@ -134,7 +136,7 @@ export class CommerceService {
         customer,
       }),
     );
-    const id = `ord_${hash(`${ownerId}:${key}`)}`;
+    const id = orderIdFor(ownerId, key);
     const existing = await this.store.getOrder(id);
     const replay = (order) => {
       if (order.ownerId !== ownerId || order.requestHash !== requestHash) {

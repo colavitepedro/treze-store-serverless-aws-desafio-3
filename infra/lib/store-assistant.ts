@@ -261,22 +261,19 @@ export class StoreAssistant extends Construct {
     this.guardrailVersion = guardrailVersion.attrVersion;
   }
 
-  grantUse(fn: lambda.Function) {
+  grantSearch(fn: lambda.Function) {
+    fn.addToRolePolicy(this.retrieveStatement());
+    fn.addEnvironment("KNOWLEDGE_BASE_ID", this.knowledgeBaseId);
+  }
+
+  grantChat(role: iam.IRole) {
     const stack = Stack.of(this);
-    fn.addToRolePolicy(
+    const statements = [
       new iam.PolicyStatement({
         actions: ["dynamodb:GetItem", "dynamodb:PutItem"],
         resources: [this.conversations.tableArn],
       }),
-    );
-    fn.addToRolePolicy(
-      new iam.PolicyStatement({
-        actions: ["bedrock:Retrieve"],
-        resources: [this.knowledgeBaseArn],
-      }),
-    );
-
-    fn.addToRolePolicy(
+      this.retrieveStatement(),
       new iam.PolicyStatement({
         actions: ["bedrock:InvokeModel"],
         resources: [
@@ -296,8 +293,6 @@ export class StoreAssistant extends Construct {
           ),
         ],
       }),
-    );
-    fn.addToRolePolicy(
       new iam.PolicyStatement({
         actions: ["bedrock:ApplyGuardrail"],
         resources: [
@@ -312,12 +307,25 @@ export class StoreAssistant extends Construct {
           ),
         ],
       }),
-    );
-    fn.addEnvironment("KNOWLEDGE_BASE_ID", this.knowledgeBaseId);
-    fn.addEnvironment("CHAT_MODEL_ID", CHAT_PROFILE);
-    fn.addEnvironment("CONVERSATIONS_TABLE", this.conversations.tableName);
-    fn.addEnvironment("GUARDRAIL_ID", this.guardrailId);
-    fn.addEnvironment("GUARDRAIL_VERSION", this.guardrailVersion);
+    ];
+    for (const statement of statements) role.addToPrincipalPolicy(statement);
+  }
+
+  chatEnvironment() {
+    return {
+      KNOWLEDGE_BASE_ID: this.knowledgeBaseId,
+      CHAT_MODEL_ID: CHAT_PROFILE,
+      CONVERSATIONS_TABLE: this.conversations.tableName,
+      GUARDRAIL_ID: this.guardrailId,
+      GUARDRAIL_VERSION: this.guardrailVersion,
+    };
+  }
+
+  private retrieveStatement() {
+    return new iam.PolicyStatement({
+      actions: ["bedrock:Retrieve"],
+      resources: [this.knowledgeBaseArn],
+    });
   }
 }
 

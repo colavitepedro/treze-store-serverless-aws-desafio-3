@@ -9,8 +9,11 @@ import { TrezeCommerceStack } from "../lib/treze-stack";
 
 const fixtures = mkdtempSync(path.resolve(".test-assets-"));
 const lambdaAssetPath = path.join(fixtures, "lambda");
+const agentAssetPath = path.join(fixtures, "agent");
 const siteAssetPath = path.join(fixtures, "public");
 mkdirSync(lambdaAssetPath);
+mkdirSync(agentAssetPath);
+writeFileSync(path.join(agentAssetPath, "agent.js"), "export {};\n");
 mkdirSync(siteAssetPath);
 
 for (const handler of [
@@ -40,9 +43,10 @@ function synth(context: Record<string, unknown> = {}) {
     context,
     outdir: mkdtempSync(path.join(fixtures, "cdk.out-")),
   });
-  const stack = new TrezeCommerceStack(app, "TrezeCommerceStack", {
+  const stack = new TrezeCommerceStack(app, "TrezeAgenteCompras", {
     env: { account: "111111111111", region: "us-east-1" },
     lambdaAssetPath,
+    agentAssetPath,
     siteAssetPath,
   });
   return Template.fromStack(stack);
@@ -366,7 +370,7 @@ test("o publicador lê só pedidos novos, tenta um número limitado de vezes e g
     EVENT_BUS_NAME: { Ref: bus.id },
   });
   assert.ok(
-    bus.Properties.Name.includes("TrezeCommerceStack"),
+    bus.Properties.Name.includes("TrezeAgenteCompras"),
     "Bus names must be stack-scoped",
   );
   assert.ok(bus.Properties.Name.startsWith("treze-commerce-"));
@@ -574,13 +578,10 @@ test("a HTTP API atende as rotas no stage padrão e só tem acesso por item", ()
   );
   assert.equal(api.Properties.Runtime, "nodejs22.x");
   assert.deepEqual(Object.keys(api.Properties.Environment.Variables).sort(), [
+    "AGENT_RUNTIME_ARN",
     "ALLOWED_ORIGINS",
     "CARTS_TABLE",
     "CATALOG_CACHE_TTL_SECONDS",
-    "CHAT_MODEL_ID",
-    "CONVERSATIONS_TABLE",
-    "GUARDRAIL_ID",
-    "GUARDRAIL_VERSION",
     "KNOWLEDGE_BASE_ID",
     "NODE_ENV",
     "ORDERS_TABLE",
@@ -607,8 +608,6 @@ test("a HTTP API atende as rotas no stage padrão e só tem acesso por item", ()
     "dynamodb:GetItem",
     "dynamodb:GetItem",
     "dynamodb:GetItem",
-    "dynamodb:GetItem",
-    "dynamodb:PutItem",
     "dynamodb:PutItem",
     "dynamodb:PutItem",
     "dynamodb:PutItem",
@@ -883,7 +882,18 @@ test("assistente usa S3 Vectors, Titan V2 e guardrail, sem Bedrock Agents", () =
   assert.match(pii.RegexesConfig[0].Pattern, /^\\b.*\\b$/);
 });
 
-test("API chama o Bedrock só com as permissões do chat e da busca", () => {
+function statementsOf(template: Template, roleId: string): any[] {
+  return resource(template, "AWS::IAM::Policy", (p) =>
+    p.Roles?.some((r: any) => r.Ref === roleId),
+  ).Properties.PolicyDocument.Statement;
+}
+
+const withService = (statements: any[], service: string) =>
+  statements.filter((s) =>
+    [s.Action].flat().some((action: string) => action.startsWith(service)),
+  );
+
+test("API só busca na base e chama o agente, sem acesso ao modelo", () => {
   const template = synth();
   const api = resource(
     template,
@@ -891,24 +901,61 @@ test("API chama o Bedrock só com as permissões do chat e da busca", () => {
     (p) => p.Handler === "http.handler",
   );
   assert.equal(api.Properties.Timeout, 29);
-  assert.equal(
-    api.Properties.Environment.Variables.CHAT_MODEL_ID,
-    "us.amazon.nova-2-lite-v1:0",
-  );
-  const roleId = api.Properties.Role["Fn::GetAtt"][0];
-  const policy = resource(template, "AWS::IAM::Policy", (p) =>
-    p.Roles?.some((r: any) => r.Ref === roleId),
-  );
-  const bedrockStatements = policy.Properties.PolicyDocument.Statement.filter(
-    (s: any) => [s.Action].flat().some((a: string) => a.startsWith("bedrock:")),
+  const { Variables } = api.Properties.Environment;
+  assert.ok(Variables.AGENT_RUNTIME_ARN);
+  assert.ok(Variables.KNOWLEDGE_BASE_ID);
+  assert.equal(Variables.CHAT_MODEL_ID, undefined);
+  const statements = statementsOf(
+    template,
+    api.Properties.Role["Fn::GetAtt"][0],
   );
   assert.deepEqual(
-    bedrockStatements.map((s: any) => s.Action),
+    withService(statements, "bedrock:").map((s) => s.Action),
+    ["bedrock:Retrieve"],
+  );
+  const invoke = withService(statements, "bedrock-agentcore:");
+  assert.deepEqual(
+    invoke.map((s) => s.Action),
+    ["bedrock-agentcore:InvokeAgentRuntime"],
+  );
+  assert.notEqual(invoke[0].Resource, "*");
+});
+
+test("agente roda no AgentCore com acesso só ao que usa", () => {
+  const template = synth();
+  const runtime = resource(template, "AWS::BedrockAgentCore::Runtime");
+  const { Properties } = runtime;
+  assert.equal(Properties.AgentRuntimeName, "TrezeAgenteCompras_agente");
+  const code = Properties.AgentRuntimeArtifact.CodeConfiguration;
+  assert.equal(code.Runtime, "NODE_22");
+  assert.deepEqual(code.EntryPoint, ["agent.js"]);
+  assert.equal(
+    Properties.EnvironmentVariables.CHAT_MODEL_ID,
+    "us.amazon.nova-2-lite-v1:0",
+  );
+  assert.ok(Properties.EnvironmentVariables.STORE_REGION);
+  const statements = statementsOf(
+    template,
+    Properties.RoleArn["Fn::GetAtt"][0],
+  );
+  const bedrock = withService(statements, "bedrock:");
+  assert.deepEqual(
+    bedrock.map((s) => s.Action),
     ["bedrock:Retrieve", "bedrock:InvokeModel", "bedrock:ApplyGuardrail"],
   );
-
-  for (const s of bedrockStatements) assert.notEqual(s.Resource, "*");
-  const invoke = JSON.stringify(bedrockStatements[1].Resource);
+  const dynamo = withService(statements, "dynamodb:");
+  for (const s of [...bedrock, ...dynamo]) assert.notEqual(s.Resource, "*");
+  assert.deepEqual(dynamo.flatMap((s) => s.Action).sort(), [
+    "dynamodb:GetItem",
+    "dynamodb:GetItem",
+    "dynamodb:GetItem",
+    "dynamodb:PutItem",
+    "dynamodb:PutItem",
+    "dynamodb:PutItem",
+    "dynamodb:Scan",
+    "dynamodb:UpdateItem",
+  ]);
+  const invoke = JSON.stringify(bedrock[1].Resource);
   assert.match(invoke, /inference-profile\/us\.amazon\.nova-2-lite-v1:0/);
   for (const region of ["us-east-1", "us-east-2", "us-west-2"])
     assert.ok(
@@ -923,9 +970,10 @@ test("sem assistente a stack não cria nada do Bedrock", () => {
   const app = new App({
     outdir: mkdtempSync(path.join(fixtures, "cdk.out-")),
   });
-  const stack = new TrezeCommerceStack(app, "TrezeCommerceStack", {
+  const stack = new TrezeCommerceStack(app, "TrezeAgenteCompras", {
     env: { account: "111111111111", region: "us-east-1" },
     lambdaAssetPath,
+    agentAssetPath,
     siteAssetPath,
     assistant: false,
   });
@@ -934,6 +982,7 @@ test("sem assistente a stack não cria nada do Bedrock", () => {
     "AWS::Bedrock::KnowledgeBase",
     "AWS::Bedrock::Guardrail",
     "AWS::S3Vectors::VectorBucket",
+    "AWS::BedrockAgentCore::Runtime",
   ])
     template.resourceCountIs(type, 0);
   const api = resource(
@@ -950,18 +999,19 @@ test("sem assistente a stack não cria nada do Bedrock", () => {
 test("a versão do guardrail não muda entre execuções do CDK", () => {
   const script = `
     const { App, Lazy } = require("aws-cdk-lib");
-    const [stackPath, lambdaAssetPath, siteAssetPath, outdir, tokens] =
+    const [stackPath, lambdaAssetPath, agentAssetPath, siteAssetPath, outdir, tokens] =
       process.argv.slice(1);
     for (let i = 0; i < Number(tokens); i += 1)
       Lazy.string({ produce: () => "" });
     const { TrezeCommerceStack } = require(stackPath);
     const app = new App({ outdir });
-    new TrezeCommerceStack(app, "TrezeCommerceStack", {
+    new TrezeCommerceStack(app, "TrezeAgenteCompras", {
       env: { account: "111111111111", region: "us-east-1" },
       lambdaAssetPath,
+      agentAssetPath,
       siteAssetPath,
     });
-    const { Resources } = app.synth().getStackByName("TrezeCommerceStack").template;
+    const { Resources } = app.synth().getStackByName("TrezeAgenteCompras").template;
     console.log(
       Object.keys(Resources).find(
         (id) => Resources[id].Type === "AWS::Bedrock::GuardrailVersion",
@@ -978,6 +1028,7 @@ test("a versão do guardrail não muda entre execuções do CDK", () => {
         script,
         path.resolve(__dirname, "../lib/treze-stack"),
         lambdaAssetPath,
+        agentAssetPath,
         siteAssetPath,
         mkdtempSync(path.join(fixtures, "cdk.out-")),
         String(tokens),

@@ -18,7 +18,6 @@ import {
   createOfflineAssistant,
   fixPrices,
   productIdFrom,
-  withoutCutEnd,
 } from "../src/ai/assistant.js";
 import { runCatalogTool } from "../src/ai/catalog-tools.js";
 import { CHAT_PROMPT, buildChatPrompt } from "../src/ai/chat-prompt.js";
@@ -199,70 +198,9 @@ function bedrock(agentClient, extra = {}) {
     agentClient,
     commands: fakeCommands(),
     knowledgeBaseId: "KB1",
-    modelId: "us.amazon.nova-2-lite-v1:0",
-    guardrailId: "GR1",
-    guardrailVersion: "1",
     logger: { error() {} },
     ...extra,
   });
-}
-
-const says = (text) => ({
-  stopReason: "end_turn",
-  output: { message: { role: "assistant", content: [{ text }] } },
-});
-const uses = (name, input) => ({
-  stopReason: "tool_use",
-  output: {
-    message: {
-      role: "assistant",
-      content: [{ toolUse: { toolUseId: "t1", name, input } }],
-    },
-  },
-});
-
-function chatbot(
-  replies,
-  { guardrail = () => ({ action: "NONE" }), retrieve } = {},
-) {
-  const calls = [];
-  const saved = new Map();
-  const assistant = bedrock(
-    {
-      async send(command) {
-        calls.push(structuredClone(command));
-        if (retrieve) return retrieve(command);
-        return { retrievalResults: [{ content: { text: "Trecho do vaso." } }] };
-      },
-    },
-    {
-      runtimeClient: {
-        async send(command) {
-          calls.push(structuredClone({ ...command }));
-          if (command.name === "guardrail") return guardrail(command.input);
-          const next = replies.shift();
-          if (next instanceof Error) throw next;
-          return next;
-        },
-      },
-      conversations: {
-        async load(id, ownerId) {
-          const item = saved.get(id);
-          return item?.ownerId === ownerId ? item.messages : null;
-        },
-        async save(id, ownerId, messages) {
-          saved.set(id, { ownerId, messages });
-        },
-      },
-    },
-  );
-  return {
-    saved,
-    named: (name) =>
-      calls.filter((call) => call.name === name).map((call) => call.input),
-    ask: (message, sessionId, ownerId = "dono-1") =>
-      assistant.chat(catalog, { ownerId, sessionId, message }),
-  };
 }
 
 test("busca semântica devolve produtos na ordem do Bedrock, sem repetir", async () => {
@@ -535,155 +473,6 @@ test("busca semântica descarta resultado sem relação com a frase", async () =
   assert.deepEqual(await ids({}), []);
 });
 
-test("chat manda catálogo, trechos e ferramentas ao modelo e devolve a peça citada", async () => {
-  const bot = chatbot([says(" O **Vaso Gota** (R$ 49,90) serve. ")]);
-  const result = await bot.ask("Quanto custa o vaso gota?");
-  assert.equal(result.answer, "O Vaso Gota (R$ 49,90) serve.");
-  assert.equal(result.blocked, false);
-  assert.deepEqual(
-    result.products.map((p) => p.id),
-    ["vaso-gota"],
-  );
-  const [input] = bot.named("converse");
-  assert.equal(input.modelId, "us.amazon.nova-2-lite-v1:0");
-  for (const { name } of catalog)
-    assert.ok(input.system[0].text.includes(`- ${name} |`), name);
-  assert.match(input.system[0].text, /Trecho do vaso\./);
-  assert.deepEqual(
-    input.toolConfig.tools.map((tool) => tool.toolSpec.name),
-    ["buscar_pecas", "calcular_total"],
-  );
-  assert.deepEqual(
-    bot.named("guardrail").map((item) => item.source),
-    ["INPUT", "OUTPUT"],
-  );
-});
-
-test("chat roda a ferramenta pedida e devolve o resultado ao modelo", async () => {
-  const bot = chatbot([
-    uses("calcular_total", {
-      itens: [
-        { nome: "Vaso Gota", quantidade: 2 },
-        { nome: "Apito", quantidade: 1 },
-      ],
-    }),
-    says("Dá R$ 114,70, sem o frete."),
-  ]);
-  const { answer } = await bot.ask("Quanto fica 2 Vaso Gota e 1 Apito?");
-  assert.equal(answer, "Dá R$ 114,70, sem o frete.");
-  const last = bot.named("converse")[1].messages.at(-1).content[0].toolResult;
-  assert.equal(last.toolUseId, "t1");
-  assert.equal(last.content[0].json.total_sem_frete, "R$ 114,70");
-});
-
-test("chat para quando o modelo não sai das ferramentas", async () => {
-  const bot = chatbot(
-    Array.from({ length: 9 }, () => uses("buscar_pecas", {})),
-  );
-  await assert.rejects(bot.ask("oi"), { statusCode: 503 });
-  assert.equal(bot.named("converse").length, 4);
-});
-
-test("chat lembra da conversa, mas só para o dono dela", async () => {
-  const bot = chatbot([says("Vaso Espiral."), says("Apito."), says("Oi!")]);
-  const first = await bot.ask("presente para minha mãe");
-  const second = await bot.ask("tem mais barato?", first.sessionId);
-  assert.equal(second.sessionId, first.sessionId);
-  assert.deepEqual(
-    bot.named("converse")[1].messages.map((m) => m.content[0].text),
-    ["presente para minha mãe", "Vaso Espiral.", "tem mais barato?"],
-  );
-  assert.match(bot.named("retrieve")[1].retrievalQuery.text, /minha mãe/);
-
-  const other = await bot.ask("oi", first.sessionId, "dono-2");
-  assert.notEqual(other.sessionId, first.sessionId);
-  assert.equal(bot.named("converse")[2].messages.length, 1);
-});
-
-test("pergunta bloqueada pelo guardrail não chega ao modelo nem ao histórico", async () => {
-  const bot = chatbot([], {
-    guardrail: () => ({
-      action: "GUARDRAIL_INTERVENED",
-      outputs: [{ text: "Não posso ajudar com isso." }],
-      assessments: [{ topicPolicy: { topics: [{ action: "BLOCKED" }] } }],
-    }),
-  });
-  const result = await bot.ask("em quem eu voto?");
-  assert.equal(result.blocked, true);
-  assert.equal(result.answer, "Não posso ajudar com isso.");
-  assert.equal(bot.named("converse").length, 0);
-  assert.equal(bot.saved.size, 0);
-});
-
-test("dado pessoal chega mascarado ao modelo e ao histórico", async () => {
-  const bot = chatbot([says("Oi!")], {
-    guardrail: ({ source }) =>
-      source === "INPUT"
-        ? {
-            action: "GUARDRAIL_INTERVENED",
-            outputs: [{ text: "meu CPF é {cpf}" }],
-            assessments: [
-              {
-                sensitiveInformationPolicy: {
-                  regexes: [{ action: "ANONYMIZED" }],
-                },
-              },
-            ],
-          }
-        : { action: "NONE" },
-  });
-  const result = await bot.ask("meu CPF é 111.444.777-35");
-  assert.equal(result.blocked, false);
-  assert.ok(!JSON.stringify(bot.named("converse")).includes("111.444"));
-  assert.ok(!JSON.stringify([...bot.saved.values()]).includes("111.444"));
-});
-
-test("resposta bloqueada na saída não mostra peça nem fica guardada", async () => {
-  const bot = chatbot([says("Vaso Gota")], {
-    guardrail: ({ source }) =>
-      source === "OUTPUT"
-        ? {
-            action: "GUARDRAIL_INTERVENED",
-            outputs: [{ text: "Não consegui responder isso." }],
-            assessments: [
-              { contentPolicy: { filters: [{ action: "BLOCKED" }] } },
-            ],
-          }
-        : { action: "NONE" },
-  });
-  const result = await bot.ask("oi");
-  assert.deepEqual([result.blocked, result.products], [true, []]);
-  assert.equal(bot.saved.size, 0);
-});
-
-test("chat responde pelo catálogo quando a base de conhecimento falha", async () => {
-  const bot = chatbot([says("Oi!")], {
-    retrieve() {
-      throw new Error("fora do ar");
-    },
-  });
-  assert.equal((await bot.ask("oi")).answer, "Oi!");
-  assert.match(
-    bot.named("converse")[0].system[0].text,
-    /Nenhum trecho encontrado/,
-  );
-});
-
-test("chat devolve 503 com mensagem simples quando o modelo ou o guardrail falha", async () => {
-  const failure = {
-    statusCode: 503,
-    message: /Tente de novo/,
-  };
-  await assert.rejects(chatbot([new Error("limite")]).ask("oi"), failure);
-  const semFiltro = chatbot([says("Oi!")], {
-    guardrail() {
-      throw new Error("sem acesso");
-    },
-  });
-  await assert.rejects(semFiltro.ask("oi"), failure);
-  assert.equal(semFiltro.named("converse").length, 0);
-});
-
 test("filtro de peças devolve todas as da faixa e só elas", () => {
   const search = (input) => runCatalogTool(catalog, "buscar_pecas", input);
   const range = search({ preco_min: 50, preco_max: 80 });
@@ -717,7 +506,7 @@ test("preço errado ao lado do nome da peça vira o do catálogo", () => {
   );
 });
 
-test("conversa vencida ou de outra pessoa não é lida, e só as últimas mensagens ficam", async () => {
+test("conversa vencida ou de outra pessoa não é lida", async () => {
   const items = new Map();
   let clock = new Date("2026-12-27T12:00:00Z");
   const { RetrieveCommand: GetCommand, ConverseCommand: PutCommand } =
@@ -734,13 +523,9 @@ test("conversa vencida ou de outra pessoa não é lida, e só as últimas mensag
     tableName: "Conversas",
     now: () => clock,
   });
-  const messages = Array.from({ length: 20 }, (_, i) => ({
-    role: i % 2 ? "assistant" : "user",
-    text: String(i),
-  }));
-  await store.save("c1", "dono", messages);
-  assert.deepEqual(await store.load("c1", "dono"), messages.slice(-12));
-  assert.equal((await store.load("c1", "dono"))[0].role, "user");
+  const state = { data: { messages: ["oi"] }, appData: { open: null } };
+  await store.save("c1", "dono", state);
+  assert.deepEqual(await store.load("c1", "dono"), state);
   assert.equal(await store.load("c1", "outro"), null);
   clock = new Date("2026-12-28T12:00:01Z");
   assert.equal(await store.load("c1", "dono"), null);
@@ -761,85 +546,6 @@ test("prompt leva as regras da loja, os extremos de preço e as opções mais ba
   );
   for (const { description } of catalog)
     assert.ok(prompt.includes(description));
-});
-
-test("resposta que inventa material ou pagamento é trocada pela regra da loja", async () => {
-  const cases = [
-    [
-      "Aceita Pix?",
-      "A loja aceita Pix. Você pode escolher essa opção no checkout.",
-      /não informa quais formas de pagamento/,
-    ],
-    [
-      "Quanto fica 1 Apito?",
-      "Dá R$ 14,90. O frete é calculado no checkout.",
-      /^Dá R\$ 14,90\. O pagamento, a entrega e o frete são combinados/,
-    ],
-    [
-      "O Cortador Árvore é de aço inox?",
-      "Não, ele é uma peça de plástico moldado.",
-      /não informa o material/,
-    ],
-    ["Me fala do Vaso Gota", "Ele é feito em PLA.", /não informa o material/],
-    [
-      "Aceita Pix?",
-      "Sim, a loja aceita Pix. A entrega é combinada depois.",
-      /não informa quais formas de pagamento/,
-    ],
-    [
-      "Posso pagar no cartão?",
-      "Sim! O Vaso Gota combina com tudo e dá para usar cartão.",
-      /não informa quais formas de pagamento/,
-    ],
-    ["Dá para parcelar?", "Sim, em até 3 vezes.", /combina com você/],
-    ["Quanto é o frete?", "O frete custa R$ 15,00.", /combina com você/],
-  ];
-  for (const [question, wrong, expected] of cases)
-    assert.match((await chatbot([says(wrong)]).ask(question)).answer, expected);
-});
-
-test("frase inventada sai da resposta sem perder a sugestão", async () => {
-  const { answer } = await chatbot([
-    says("Temos o Apito (R$ 14,90). Você pode pagar com cartão ou Pix."),
-  ]).ask("Quero pagar até R$ 30 num presente");
-  assert.equal(
-    answer,
-    "Temos o Apito (R$ 14,90). O pagamento, a entrega e o frete são combinados com a loja depois do pedido.",
-  );
-});
-
-test("chat não inventa regra de troca nem indica outra loja", async () => {
-  const troca = await chatbot([
-    says("A loja não oferece trocas, porque a peça é sob encomenda."),
-  ]).ask("Posso trocar se não gostar?");
-  assert.match(troca.answer, /não informa regras de troca/);
-
-  const agua = await chatbot([
-    says("O site não informa. Procure um vaso de vidro em outra loja."),
-  ]).ask("O vaso pode receber água?");
-  assert.equal(agua.answer, "O site não informa.");
-
-  const puxador = "Sim, o Puxador Engrenagem (R$ 14,90) serve para gaveta.";
-  const { answer } = await chatbot([says(puxador)]).ask(
-    "Quero trocar o puxador da gaveta",
-  );
-  assert.equal(answer, puxador);
-});
-
-test("resposta cortada pelo limite termina em linha ou frase inteira", async () => {
-  const cut = (text) => ({ ...says(text), stopReason: "max_tokens" });
-  const list = "Até R$ 40:\n- Apito (R$ 14,90)\n- Labirinto 10x10 (R$ 34,";
-  const { answer } = await chatbot([cut(list)]).ask("Peças até 40 reais");
-  assert.equal(answer, "Até R$ 40:\n- Apito (R$ 14,90)");
-  assert.equal(withoutCutEnd("Temos vasos. Um deles é o Va"), "Temos vasos.");
-  assert.equal(withoutCutEnd("Sem pausa"), "Sem pausa");
-});
-
-test("resposta que lista formas de pagamento é trocada", async () => {
-  const { answer } = await chatbot([
-    says("A loja combina com você o pagamento, que pode ser Pix ou boleto."),
-  ]).ask("Aceita Pix?");
-  assert.doesNotMatch(answer, /Pix|boleto/);
 });
 
 test("mais barato sempre indica peça de preço menor que as citadas", () => {
@@ -887,24 +593,6 @@ test("mais barato sempre indica peça de preço menor que as citadas", () => {
     cheaperText(catalog, [piece("Apito")]),
     "Apito (R$ 14,90) já tem o menor preço da loja.",
   );
-});
-
-test("resposta certa sobre material, frete e soma passa sem troca", async () => {
-  const cases = [
-    ["De que material é?", "É impressa em 3D e a loja não informa o material."],
-    ["Aceita Pix?", "O pagamento é combinado com a loja após o pedido."],
-    ["Quanto fica 1 Apito?", "Dá R$ 14,90, sem o frete."],
-    ["Algo feito para presente?", "Temos o Apito (R$ 14,90)."],
-    ["Quero pagar até R$ 30", "Temos o Apito (R$ 14,90)."],
-    ["Quanto vou pagar em 2 Apitos?", "Dá R$ 29,80."],
-    ["Combina com mesa de madeira?", "Combina! Fica bem na mesa de madeira."],
-    [
-      "Quero um presente",
-      "O Vaso Gota (R$ 49,90) combina com quem ama plantas.",
-    ],
-  ];
-  for (const [question, right] of cases)
-    assert.equal((await chatbot([says(right)]).ask(question)).answer, right);
 });
 
 test("README traz os dois prompts iguais aos do código", async () => {
