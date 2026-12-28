@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { access, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import path from "node:path";
@@ -20,10 +21,10 @@ test("o ponto de entrada real gera pacotes e assets sem inventar conta AWS", asy
     const manifest = JSON.parse(
       await readFile(path.join(outdir, "manifest.json"), "utf8"),
     );
-    assert.ok(manifest.artifacts.TrezeCommerceStack);
+    assert.ok(manifest.artifacts.TrezeAgenteCompras);
     const template = JSON.parse(
       await readFile(
-        path.join(outdir, "TrezeCommerceStack.template.json"),
+        path.join(outdir, "TrezeAgenteCompras.template.json"),
         "utf8",
       ),
     );
@@ -50,7 +51,7 @@ test("o ponto de entrada real gera pacotes e assets sem inventar conta AWS", asy
     );
     const assets = JSON.parse(
       await readFile(
-        path.join(outdir, "TrezeCommerceStack.assets.json"),
+        path.join(outdir, "TrezeAgenteCompras.assets.json"),
         "utf8",
       ),
     );
@@ -147,4 +148,18 @@ test("o ponto de entrada real gera pacotes e assets sem inventar conta AWS", asy
   } finally {
     await rm(outdir, { recursive: true, force: true });
   }
+});
+
+test("nenhum comando aponta para a stack da loja que já está no ar", () => {
+  const root = path.resolve(__dirname, "../..");
+  for (const file of [
+    "package.json",
+    "infra/package.json",
+    "infra/bin/treze.ts",
+  ])
+    assert.doesNotMatch(
+      readFileSync(path.join(root, file), "utf8"),
+      /"TrezeCommerceStack"|deploy TrezeCommerceStack/,
+      file,
+    );
 });

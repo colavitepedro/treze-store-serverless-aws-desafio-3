@@ -1,12 +1,18 @@
 import { apiRequest } from "./api.js";
 import { productPath } from "./product-jsonld.js";
 import { formatCurrency } from "./format.js";
+import {
+  adoptCart,
+  getCartSummary,
+  initializeCart,
+  refreshCart,
+} from "./cart.js";
 
 const STORAGE_KEY = "treze:chat";
 const MAX_MESSAGES = 20;
 const MAX_LENGTH = 500;
 const WELCOME =
-  "Oi! Posso ajudar a escolher uma peça ou tirar dúvidas sobre preço, prazo e pedido.";
+  "Oi! Posso ajudar a escolher uma peça, montar o carrinho e fechar o pedido por aqui.";
 const SUGGESTIONS = [
   "Presente até R$ 60",
   "Algo para mesa de escritório",
@@ -28,6 +34,7 @@ function saveState(storage, state) {
       JSON.stringify({
         sessionId: state.sessionId,
         messages: state.messages.slice(-MAX_MESSAGES),
+        checkout: state.checkout,
       }),
     );
   } catch {}
@@ -51,13 +58,78 @@ function productLinks(products) {
   return list;
 }
 
-function messageElement({ from, text, products = [] }) {
+function orderSummary({ items, total }) {
+  const list = document.createElement("ul");
+  list.className = "chat-order__items";
+  const rows = [
+    ...items.map(({ name, quantity, lineTotal }) => [
+      `${name} × ${quantity}`,
+      lineTotal,
+    ]),
+    ["Total sem frete", total],
+  ];
+  for (const [label, value] of rows) {
+    const row = document.createElement("li");
+    const text = document.createElement("span");
+    text.textContent = label;
+    const price = document.createElement("strong");
+    price.textContent = formatCurrency(value);
+    row.append(text, price);
+    list.append(row);
+  }
+  return list;
+}
+
+const contactIn = (form) => Object.fromEntries(new FormData(form));
+
+function checkoutElement(checkout, contact, onConfirm) {
+  const item = document.createElement("li");
+  item.className = "chat-order";
+  item.dataset.chatCheckout = "";
+  item.setAttribute("aria-live", "off");
+  const form = document.createElement("form");
+  form.setAttribute("aria-label", "Resumo do pedido");
+  form.innerHTML = `
+    <h3 tabindex="-1">Resumo do pedido</h3>
+    <label>Nome completo<input name="name" autocomplete="name" minlength="3" maxlength="100" required></label>
+    <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+    <label>Telefone<input name="phone" type="tel" autocomplete="tel" minlength="8" maxlength="20" required></label>
+    <label>Observação (opcional)<input name="note" maxlength="500"></label>
+    <p>Nada é cobrado agora. A loja combina pagamento, entrega e frete com você.</p>
+    <button type="submit" class="button button--primary">Confirmar pedido</button>`;
+  form.querySelector("h3").after(orderSummary(checkout));
+  for (const [name, value] of Object.entries(contact))
+    form.elements[name].value = value;
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    onConfirm(checkout.id, contactIn(form));
+  });
+  item.append(form);
+  return item;
+}
+
+function orderLink({ id }) {
+  const link = document.createElement("a");
+  link.className = "chat-order__link";
+  link.href = `/pedido.html?id=${encodeURIComponent(id)}`;
+  link.textContent = "Ver pedido";
+  return link;
+}
+
+function rememberOrder(id) {
+  try {
+    localStorage.setItem("treze-last-order-id", id);
+  } catch {}
+}
+
+function messageElement({ from, text, products = [], order }) {
   const item = document.createElement("li");
   item.className = `chat__message chat__message--${from}`;
   const bubble = document.createElement("p");
   bubble.textContent = text;
   item.append(bubble);
   if (products.length) item.append(productLinks(products));
+  if (order) item.append(orderLink(order));
   return item;
 }
 
@@ -124,22 +196,59 @@ export function openChat({ storage = globalThis.sessionStorage } = {}) {
     return element;
   }
 
-  let busy = false;
-  async function ask(text) {
+  let contact = {};
+  function showCheckout(checkout) {
+    const previous = log.querySelector("[data-chat-checkout]");
+    if (previous) contact = contactIn(previous.querySelector("form"));
+    previous?.remove();
+    state.checkout = checkout ?? undefined;
+    saveState(storage, state);
+    if (!checkout) return;
+    const card = checkoutElement(checkout, contact, confirmOrder);
+    log.append(card);
+    card.scrollIntoView({ block: "nearest" });
+    card.querySelector("h3").focus({ preventScroll: true });
+  }
+
+  async function updateCart({ cart, order }) {
+    if (order) {
+      rememberOrder(order.id);
+      await refreshCart();
+    } else if (cart) await adoptCart(cart);
+  }
+
+  function ask(text) {
     const message = text.trim();
     if (!message || busy) return;
-    busy = true;
-    send.disabled = true;
     input.value = "";
     suggestions.hidden = true;
     add({ from: "cliente", text: message });
-    const waiting = add({ from: "loja", text: "Procurando…" }, { keep: false });
+    return exchange({ message }, "Procurando…");
+  }
+
+  function confirmOrder(confirm, contact) {
+    if (busy) return;
+    return exchange({ confirm, contact }, "Registrando o pedido…");
+  }
+
+  let busy = false;
+  async function exchange(body, waitingText) {
+    busy = true;
+    send.disabled = true;
+    const confirmButton = log.querySelector("[data-chat-checkout] button");
+    if (confirmButton) confirmButton.disabled = true;
+    const waiting = add({ from: "loja", text: waitingText }, { keep: false });
     waiting.classList.add("is-waiting");
     try {
+      await initializeCart().catch(() => {});
       const reply = await apiRequest("/api/chat", {
         method: "POST",
         timeout: 29000,
-        body: JSON.stringify({ sessionId: state.sessionId, message }),
+        body: JSON.stringify({
+          ...body,
+          sessionId: state.sessionId,
+          cartId: getCartSummary().id ?? undefined,
+        }),
       });
       waiting.remove();
       state.sessionId = reply.sessionId;
@@ -151,7 +260,11 @@ export function openChat({ storage = globalThis.sessionStorage } = {}) {
           name,
           price,
         })),
+        ...(reply.order ? { order: { id: reply.order.id } } : {}),
       });
+      showCheckout(reply.checkout);
+      if (reply.order) contact = {};
+      await updateCart(reply).catch(() => {});
     } catch (error) {
       waiting.remove();
       add(
@@ -167,7 +280,9 @@ export function openChat({ storage = globalThis.sessionStorage } = {}) {
     } finally {
       busy = false;
       send.disabled = false;
-      input.focus();
+      if (confirmButton) confirmButton.disabled = false;
+      if (!panel.contains(document.activeElement) || !state.checkout)
+        input.focus();
     }
   }
 
@@ -192,6 +307,7 @@ export function openChat({ storage = globalThis.sessionStorage } = {}) {
 
   renderSuggestions();
   document.body.append(panel);
+  if (state.checkout) showCheckout(state.checkout);
   log.scrollTop = log.scrollHeight;
   input.focus();
   return panel;

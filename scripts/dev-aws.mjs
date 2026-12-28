@@ -1,5 +1,5 @@
 import { startLocalServer } from "../src/serverless/local-server.js";
-import { createDemoAssistant } from "../src/ai/demo-assistant.js";
+import { createDemoAssistant } from "../src/agent/demo-assistant.js";
 
 const port = Number(process.env.PORT ?? 43100);
 if (!Number.isInteger(port) || port < 1 || port > 65535)
@@ -8,7 +8,7 @@ if (!Number.isInteger(port) || port < 1 || port > 65535)
 const demo = process.env.TREZE_ASSISTANT === "demo";
 const app = await startLocalServer({
   port,
-  ...(demo ? { assistant: createDemoAssistant() } : {}),
+  ...(demo ? { createAssistant: createDemoAssistant } : {}),
 });
 console.log(`Trezê AWS local: ${app.url}`);
 if (demo)

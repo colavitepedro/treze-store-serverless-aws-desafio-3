@@ -19,6 +19,7 @@ O que custa, para cada parte:
 - **Vetores:** US$ 0,02 por milhão de tokens no Titan V2, o modelo dos vetores. O catálogo inteiro gasta uns 20 mil tokens, ou seja, menos de um centésimo de dólar por leitura completa.
 - **Resposta do chat:** US$ 0,33 por milhão de tokens de entrada e US$ 2,75 por milhão de saída no Nova 2 Lite, pelo perfil dos Estados Unidos. Cada chamada lê o prompt, o catálogo resumido, os trechos e a conversa. Quando o modelo usa uma ferramenta, são duas chamadas.
 - **Guardrail:** US$ 0,15 por mil text units nos filtros de conteúdo, US$ 0,15 nos assuntos bloqueados e US$ 0,10 nos filtros de dado pessoal, cada um sobre a pergunta e a resposta. Um text unit são mil caracteres.
+- **AgentCore Runtime:** US$ 0,1276 por vCPU-hora com a CPU em uso e US$ 0,0169 por GB-hora de memória. A espera pelo modelo não paga CPU, mas a sessão paga memória até fechar, 5 minutos depois da última mensagem.
 - **Conversas:** duas operações pequenas por mensagem no DynamoDB, bem abaixo de um centavo no piloto.
 
 Numa pergunta típica, tudo somado fica entre US$ 0,003 e US$ 0,008 por mensagem. A maior parte é o modelo lendo o catálogo. A busca não passa pelo modelo nem pelo guardrail: gera o vetor da pergunta e consulta o S3 Vectors, o que fica abaixo de um centésimo de centavo por chamada.
@@ -26,8 +27,10 @@ Numa pergunta típica, tudo somado fica entre US$ 0,003 e US$ 0,008 por mensagem
 | Cenário por mês  | Buscas | Mensagens de chat |  Custo da IA |
 | ---------------- | -----: | ----------------: | -----------: |
 | Loja sem visitas |      0 |                 0 |     US$ 0,00 |
-| Piloto           |  3.000 |               400 | até US$ 3,20 |
+| Piloto           |  3.000 |               400 | até US$ 3,80 |
 
-Some ao piloto: o total fica perto de **US$ 7/mês** com essa suposição de uso. A tabela usa 300 buscas e 40 mensagens por mês para cada 1.000 visitas, o que é uma suposição, não uma medição. O `-c assistant=false` no deploy desliga a busca semântica e o chat, e a loja volta a buscar por texto.
+Dos US$ 3,80, até US$ 3,20 são modelo e guardrail e cerca de US$ 0,60 é o AgentCore. Esse valor supõe o pior caso: 400 conversas de uma mensagem, cada uma com 2 segundos de CPU e 1 GB de memória por 5 minutos. Conversas mais longas dividem o mesmo tempo de memória e saem mais baratas.
 
-Os preços acima são os publicados na [página do Bedrock](https://aws.amazon.com/bedrock/pricing/) e na [página do S3](https://aws.amazon.com/s3/pricing/), consultadas em dezembro de 2026, sem franquia nem imposto. Vale conferir antes do deploy, porque eles mudam.
+Some ao piloto: o total fica perto de **US$ 7,25/mês** com essa suposição de uso. A tabela usa 300 buscas e 40 mensagens por mês para cada 1.000 visitas, o que é uma suposição, não uma medição. O `-c assistant=false` no deploy desliga a busca semântica e o chat, e a loja volta a buscar por texto.
+
+Os preços acima são os publicados na [página do Bedrock](https://aws.amazon.com/bedrock/pricing/), na [página do AgentCore](https://aws.amazon.com/bedrock/agentcore/pricing/) e na [página do S3](https://aws.amazon.com/s3/pricing/), consultadas em dezembro de 2026, sem franquia nem imposto. Vale conferir antes do deploy, porque eles mudam.

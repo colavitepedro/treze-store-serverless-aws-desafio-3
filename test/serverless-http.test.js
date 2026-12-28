@@ -192,7 +192,7 @@ test("HTTP API expõe busca e chat pelo assistente configurado", async () => {
     request(
       "POST",
       "/api/chat",
-      { sessionId: "conversa-1", message: "oi" },
+      { sessionId: "conversa-1", cartId: "c1", message: "oi", ownerId: "x" },
       cookie,
     ),
   );
@@ -200,7 +200,14 @@ test("HTTP API expõe busca e chat pelo assistente configurado", async () => {
   assert.equal(data(chat).answer, "Oi!");
   const { ownerId, ...input } = calls[1][1];
   assert.ok(ownerId, "o chat precisa do dono da sessão");
-  assert.deepEqual(input, { sessionId: "conversa-1", message: "oi" });
+  assert.notEqual(ownerId, "x", "o dono vem do cookie, não do corpo");
+  assert.deepEqual(input, {
+    sessionId: "conversa-1",
+    cartId: "c1",
+    message: "oi",
+    confirm: undefined,
+    contact: undefined,
+  });
 });
 
 test("sem Bedrock a busca usa palavra-chave e o chat responde 503", async () => {

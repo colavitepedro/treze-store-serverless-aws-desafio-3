@@ -1,10 +1,9 @@
 import { randomUUID } from "node:crypto";
+import { setTimeout } from "node:timers/promises";
 import { filterProducts } from "../services/product.service.js";
-import { checkAnswer } from "./answer-check.js";
-import { CATALOG_TOOLS, formatPrice, runCatalogTool } from "./catalog-tools.js";
-import { buildChatPrompt } from "./chat-prompt.js";
-import { cheaperText, needsCheaperText } from "./cheaper.js";
-import { createConversationStore } from "./conversations.js";
+import { normalizeCustomer } from "../models/order.model.js";
+import { hash } from "../serverless/security.js";
+import { formatPrice } from "./catalog-tools.js";
 
 export const SEARCH_LIMIT = 8;
 export const MESSAGE_MAX_LENGTH = 500;
@@ -12,9 +11,7 @@ export const MESSAGE_MAX_LENGTH = 500;
 export const RELEVANCE_MIN = 0.625;
 export const RELEVANCE_MARGIN = 0.03;
 
-export const CHAT_RESULTS = 5;
-export const CHAT_MAX_TOKENS = 1200;
-export const CHAT_MAX_ROUNDS = 4;
+export const AGENT_TIMEOUT_MS = 26_000;
 const QUERY_MAX_LENGTH = 120;
 
 export class AssistantError extends Error {
@@ -44,6 +41,33 @@ export function chatSessionId(value) {
   if (typeof value !== "string" || !/^[A-Za-z0-9-]{8,100}$/.test(value))
     throw new AssistantError("Conversa inválida.", 400, "INVALID_CONVERSATION");
   return value;
+}
+
+export function chatInput({
+  ownerId,
+  sessionId,
+  cartId,
+  message,
+  confirm,
+  contact,
+}) {
+  if (cartId && (typeof cartId !== "string" || cartId.length > 128))
+    throw new AssistantError("Carrinho inválido.", 400, "INVALID_CART");
+  const input = {
+    ownerId,
+    sessionId: chatSessionId(sessionId) ?? randomUUID(),
+    ...(cartId ? { cartId } : {}),
+  };
+  if (confirm === undefined || confirm === null)
+    return { ...input, message: cleanText(message, MESSAGE_MAX_LENGTH) };
+  if (typeof confirm !== "string" || !/^[a-f0-9]{64}$/.test(confirm))
+    throw new AssistantError("Resumo inválido.", 400, "INVALID_CHECKOUT");
+  return {
+    ...input,
+    message: "",
+    confirm,
+    contact: normalizeCustomer(contact ?? {}),
+  };
 }
 
 export function productIdFrom(reference) {
@@ -102,10 +126,8 @@ export function wasBlocked(assessments = []) {
   );
 }
 
-const textOf = (message) =>
-  (message?.content ?? [])
-    .map((block) => block.text ?? "")
-    .join("")
+export const plainText = (text) =>
+  text
     .replace(/<thinking>[\s\S]*?<\/thinking>/g, "")
     .replaceAll("**", "")
     .trim();
@@ -119,13 +141,9 @@ export function withoutCutEnd(text) {
 
 export function createBedrockAssistant({
   agentClient,
-  runtimeClient,
-  commands: { RetrieveCommand, ConverseCommand, ApplyGuardrailCommand },
-  conversations,
+  invokeAgent,
+  commands: { RetrieveCommand },
   knowledgeBaseId,
-  modelId,
-  guardrailId,
-  guardrailVersion,
   logger = console,
 }) {
   async function retrieve(text, vectorSearchConfiguration) {
@@ -137,122 +155,6 @@ export function createBedrockAssistant({
       }),
     );
     return retrievalResults;
-  }
-
-  async function applyGuardrail(source, text) {
-    const result = await runtimeClient.send(
-      new ApplyGuardrailCommand({
-        guardrailIdentifier: guardrailId,
-        guardrailVersion,
-        source,
-        content: [{ text: { text } }],
-      }),
-    );
-    if (result.action !== "GUARDRAIL_INTERVENED")
-      return { text, blocked: false };
-    return {
-      text: result.outputs[0].text,
-      blocked: wasBlocked(result.assessments),
-    };
-  }
-
-  async function findPassages(message, history) {
-    const previous = history.findLast(({ role }) => role === "user")?.text;
-    try {
-      const results = await retrieve(
-        [previous, message].filter(Boolean).join("\n"),
-        { numberOfResults: CHAT_RESULTS },
-      );
-      return results.map((item) => item.content?.text).filter(Boolean);
-    } catch (error) {
-      logger.error?.({ code: "CHAT_RETRIEVE_FAILED", error: error.name });
-      return [];
-    }
-  }
-
-  async function generate(products, system, messages) {
-    const turn = [...messages];
-    for (let round = 0; round < CHAT_MAX_ROUNDS; round += 1) {
-      const { output, stopReason } = await runtimeClient.send(
-        new ConverseCommand({
-          modelId,
-          system: [{ text: system }],
-          messages: turn,
-          toolConfig: { tools: CATALOG_TOOLS },
-          inferenceConfig: { maxTokens: CHAT_MAX_TOKENS, temperature: 0 },
-        }),
-      );
-      const text = textOf(output?.message);
-      if (stopReason === "max_tokens") return withoutCutEnd(text);
-      if (stopReason !== "tool_use") return text;
-      turn.push(output.message, {
-        role: "user",
-        content: output.message.content
-          .filter((block) => block.toolUse)
-          .map(({ toolUse: { toolUseId, name, input } }) => ({
-            toolResult: {
-              toolUseId,
-              content: [{ json: runCatalogTool(products, name, input) }],
-            },
-          })),
-      });
-    }
-    throw new Error("O modelo não terminou a resposta.");
-  }
-
-  async function reply(products, { ownerId, sessionId, message }) {
-    const question = await applyGuardrail("INPUT", message);
-    const saved = sessionId
-      ? await conversations.load(sessionId, ownerId)
-      : null;
-    const id = saved ? sessionId : randomUUID();
-    if (question.blocked)
-      return {
-        sessionId: id,
-        answer: question.text,
-        blocked: true,
-        products: [],
-      };
-
-    const history = saved ?? [];
-    const passages = await findPassages(question.text, history);
-    const conversation = [...history, { role: "user", text: question.text }];
-    const mentioned =
-      history
-        .filter(({ role }) => role === "assistant")
-        .map(({ text }) => productsNamed(text, products))
-        .findLast((named) => named.length) ?? [];
-    const draft = await generate(
-      products,
-      buildChatPrompt(products, passages, mentioned),
-      conversation.map(({ role, text }) => ({ role, content: [{ text }] })),
-    );
-    if (!draft) throw new Error("O modelo devolveu uma resposta vazia.");
-    const { claim, text } = checkAnswer(question.text, draft);
-    if (claim) logger.warn?.({ code: "CHAT_ANSWER_FIXED", claim });
-    const generated = needsCheaperText(
-      question.text,
-      text,
-      productsNamed(text, products),
-      mentioned,
-    )
-      ? cheaperText(products, mentioned)
-      : text;
-    const answer = await applyGuardrail(
-      "OUTPUT",
-      fixPrices(generated, products),
-    );
-    if (!answer.blocked)
-      await conversations.save(id, ownerId, [
-        ...conversation,
-        { role: "assistant", text: answer.text },
-      ]);
-    return {
-      sessionId: id,
-      answer: answer.text,
-      blocked: answer.blocked,
-      products: answer.blocked ? [] : productsNamed(answer.text, products),
-    };
   }
 
   return {
@@ -283,14 +185,10 @@ export function createBedrockAssistant({
       }
     },
 
-    async chat(products, { ownerId, sessionId, message }) {
-      const input = {
-        ownerId,
-        sessionId: chatSessionId(sessionId),
-        message: cleanText(message, MESSAGE_MAX_LENGTH),
-      };
+    async chat(_products, body) {
+      const input = chatInput(body);
       try {
-        return await reply(products, input);
+        return await invokeAgent(input);
       } catch (error) {
         logger.error?.({ code: "CHAT_FAILED", error: error.name });
         throw new AssistantError(
@@ -323,33 +221,51 @@ export function createOfflineAssistant() {
   };
 }
 
-export async function createAssistantFromEnv({
-  documentClient,
-  env = process.env,
-} = {}) {
-  const settings = {
-    knowledgeBaseId: env.KNOWLEDGE_BASE_ID,
-    modelId: env.CHAT_MODEL_ID,
-    guardrailId: env.GUARDRAIL_ID,
-    guardrailVersion: env.GUARDRAIL_VERSION,
+export function createAgentInvoker({
+  client,
+  InvokeAgentRuntimeCommand,
+  agentRuntimeArn,
+  timeoutMs = AGENT_TIMEOUT_MS,
+  retryDelayMs = 500,
+}) {
+  return async function invokeAgent(input) {
+    const abortSignal = AbortSignal.timeout(timeoutMs);
+    const send = () =>
+      client.send(
+        new InvokeAgentRuntimeCommand({
+          agentRuntimeArn,
+          runtimeSessionId: hash(`${input.ownerId}:${input.sessionId}`),
+          contentType: "application/json",
+          accept: "application/json",
+          payload: new TextEncoder().encode(JSON.stringify(input)),
+        }),
+        { abortSignal },
+      );
+    const { response } = await send().catch(async (error) => {
+      if (error.name !== "RetryableConflictException") throw error;
+      await setTimeout(retryDelayMs);
+      return send();
+    });
+    return JSON.parse(await response.transformToString());
   };
-  const tableName = env.CONVERSATIONS_TABLE;
-  if (!tableName || Object.values(settings).some((value) => !value))
-    return createOfflineAssistant();
+}
+
+export async function createAssistantFromEnv({ env = process.env } = {}) {
+  const knowledgeBaseId = env.KNOWLEDGE_BASE_ID;
+  const agentRuntimeArn = env.AGENT_RUNTIME_ARN;
+  if (!knowledgeBaseId || !agentRuntimeArn) return createOfflineAssistant();
   const { BedrockAgentRuntimeClient, RetrieveCommand } =
     await import("@aws-sdk/client-bedrock-agent-runtime");
-  const { ApplyGuardrailCommand, BedrockRuntimeClient, ConverseCommand } =
-    await import("@aws-sdk/client-bedrock-runtime");
-  const { GetCommand, PutCommand } = await import("@aws-sdk/lib-dynamodb");
+  const { BedrockAgentCoreClient, InvokeAgentRuntimeCommand } =
+    await import("@aws-sdk/client-bedrock-agentcore");
   return createBedrockAssistant({
-    ...settings,
+    knowledgeBaseId,
     agentClient: new BedrockAgentRuntimeClient({}),
-    runtimeClient: new BedrockRuntimeClient({}),
-    commands: { RetrieveCommand, ConverseCommand, ApplyGuardrailCommand },
-    conversations: createConversationStore({
-      client: documentClient,
-      commands: { GetCommand, PutCommand },
-      tableName,
+    commands: { RetrieveCommand },
+    invokeAgent: createAgentInvoker({
+      client: new BedrockAgentCoreClient({ maxAttempts: 1 }),
+      InvokeAgentRuntimeCommand,
+      agentRuntimeArn,
     }),
   });
 }

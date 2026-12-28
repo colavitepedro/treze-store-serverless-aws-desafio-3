@@ -132,6 +132,13 @@ export function refreshCart() {
   return initializationPromise;
 }
 
+export function adoptCart(cart) {
+  return serialize(async () => {
+    saveCart(cart);
+    return cart;
+  });
+}
+
 export function getCart() {
   return cartState.items;
 }

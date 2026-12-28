@@ -1,5 +1,5 @@
 {
-  "name": "treze-store",
+  "name": "treze-store-desafio-3",
   "version": "0.1.0",
   "private": true,
   "description": "Loja de peças impressas em 3D.",
@@ -14,9 +14,10 @@
     "test:watch": "node --test --watch test/*.test.js",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "deploy": "npm run prepare:aws && npm --prefix infra run cdk -- deploy TrezeCommerceStack --require-approval broadening --outputs-file cdk-outputs.json",
+    "deploy": "npm run prepare:aws && npm --prefix infra run cdk -- deploy TrezeAgenteCompras --require-approval broadening --outputs-file cdk-outputs.json",
     "diff": "npm --prefix infra run cdk -- diff",
     "prepare:aws": "npm run build:pages && npm run build:lambda && npm --prefix infra run build && npm --prefix infra run synth -- --quiet",
+    "endereco": "node scripts/trocar-endereco.mjs",
     "enrich": "node scripts/enriquecer-catalogo.mjs"
   },
   "engines": {
@@ -25,10 +26,14 @@
   "dependencies": {
     "@aws-sdk/client-bedrock-agent": "^3.1194.0",
     "@aws-sdk/client-bedrock-agent-runtime": "^3.1194.0",
+    "@aws-sdk/client-bedrock-agentcore": "^3.1198.0",
     "@aws-sdk/client-bedrock-runtime": "^3.1194.0",
     "@aws-sdk/client-dynamodb": "^3.1166.0",
     "@aws-sdk/client-eventbridge": "^3.1166.0",
-    "@aws-sdk/lib-dynamodb": "^3.1166.0"
+    "@aws-sdk/lib-dynamodb": "^3.1166.0",
+    "@strands-agents/sdk": "^1.30.0",
+    "bedrock-agentcore": "^0.6.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.0",
