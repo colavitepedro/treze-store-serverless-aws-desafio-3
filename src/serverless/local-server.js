@@ -58,7 +58,7 @@ export async function startLocalServer({
   port = 43100,
   autoProcess = true,
   logger = console,
-  assistant,
+  createAssistant,
 } = {}) {
   const store = createMemoryStore();
   const catalog = JSON.parse(
@@ -192,7 +192,7 @@ export async function startLocalServer({
     allowedOrigins: [url, `http://localhost:${actualPort}`],
     mode: "serverless-local",
     logger,
-    ...(assistant ? { assistant } : {}),
+    assistant: createAssistant?.({ store, catalog, logger }),
   });
   const timer = autoProcess
     ? setInterval(() => {

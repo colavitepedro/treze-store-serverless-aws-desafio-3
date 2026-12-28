@@ -33,10 +33,12 @@ import { readFileSync } from "node:fs";
 import { Construct } from "constructs";
 import { StreamFailureDestination } from "./stream-failure-destination";
 import { staticNotFound, siteExcludes } from "./static-not-found";
+import { ShoppingAgent } from "./shopping-agent";
 import { StoreAssistant, SYNC_TIMEOUT } from "./store-assistant";
 
 export interface TrezeCommerceStackProps extends StackProps {
   lambdaAssetPath?: string;
+  agentAssetPath?: string;
   catalogPath?: string;
   siteAssetPath?: string;
   assistant?: boolean;
@@ -270,7 +272,19 @@ export class TrezeCommerceStack extends Stack {
           SYNC_TIMEOUT,
         ),
       });
-      assistant.grantUse(commerce);
+      assistant.grantSearch(commerce);
+      const agent = new ShoppingAgent(this, "ShoppingAgent", {
+        assetPath: path.resolve(props.agentAssetPath ?? "../dist/agent"),
+        assistant,
+        carts,
+        orders,
+        products,
+      });
+      agent.runtime.node.addDependency(catalogSeed);
+      agent.grantInvoke(commerce);
+      new CfnOutput(this, "AgentRuntimeArn", {
+        value: agent.runtime.agentRuntimeArn,
+      });
       new CfnOutput(this, "KnowledgeBaseId", {
         value: assistant.knowledgeBaseId,
       });

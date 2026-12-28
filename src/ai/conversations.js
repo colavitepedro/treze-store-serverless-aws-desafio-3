@@ -1,4 +1,3 @@
-export const HISTORY_MESSAGES = 12;
 export const CONVERSATION_TTL_SECONDS = 24 * 60 * 60;
 
 const seconds = (now) => Math.floor(now().getTime() / 1000);
@@ -20,16 +19,16 @@ export function createConversationStore({
       );
       if (!Item || Item.ownerId !== ownerId || Item.expiresAt <= seconds(now))
         return null;
-      return Item.messages;
+      return JSON.parse(Item.state);
     },
-    async save(id, ownerId, messages) {
+    async save(id, ownerId, state) {
       await client.send(
         new PutCommand({
           TableName: tableName,
           Item: {
             id,
             ownerId,
-            messages: messages.slice(-HISTORY_MESSAGES),
+            state: JSON.stringify(state),
             expiresAt: seconds(now) + CONVERSATION_TTL_SECONDS,
           },
         }),

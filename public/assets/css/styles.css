@@ -1790,6 +1790,60 @@ code {
   font: 500 13px var(--sans);
   white-space: nowrap;
 }
+.chat-order form {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+  font-size: 14px;
+}
+.chat-order h3,
+.chat-order p {
+  margin: 0;
+}
+.chat-order h3 {
+  font-size: 16px;
+}
+.chat-order h3:focus {
+  outline: none;
+}
+.chat-order p {
+  color: var(--muted);
+}
+.chat-order label {
+  display: grid;
+  gap: 4px;
+}
+.chat-order input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 16px;
+}
+.chat-order__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chat-order__items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.chat-order__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--orange-ink);
+  font-size: 15px;
+  text-decoration: underline;
+}
 .chat__suggestions {
   display: flex;
   flex-wrap: wrap;

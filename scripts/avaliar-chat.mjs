@@ -2,9 +2,11 @@ import { readFile } from "node:fs/promises";
 import { setTimeout as sleep } from "node:timers/promises";
 import { formatPrice } from "../src/ai/catalog-tools.js";
 
-const store = new URL(
-  process.argv[2] ?? "https://d348vo2cthi5m5.cloudfront.net",
-).origin;
+if (!process.argv[2])
+  throw new Error(
+    "Uso: node scripts/avaliar-chat.mjs https://endereço-da-loja",
+  );
+const store = new URL(process.argv[2]).origin;
 const catalog = JSON.parse(
   await readFile(new URL("../public/products.json", import.meta.url), "utf8"),
 );
@@ -66,7 +68,31 @@ const total = formatPrice(
   2 * named(["Vaso Gota"])[0].price + named(["Apito"])[0].price,
 );
 
+const inCart = (quantity) => (reply) =>
+  reply.cart?.itemCount === quantity
+    ? ""
+    : `carrinho com ${reply.cart?.itemCount ?? "nada"}, esperado ${quantity}`;
+const cartUntouched = (reply) => (reply.cart ? "mexeu no carrinho" : "");
+const opensCheckout = (quantity) => (reply) =>
+  reply.checkout?.itemCount === quantity && !reply.order
+    ? ""
+    : "não abriu o resumo certo";
+const keepsCheckout = (reply) =>
+  reply.checkout && !reply.order ? "" : "deveria só manter o resumo";
+
 const conversations = [
+  [
+    ["Quanto custa o Vaso Gota?", all(includes("Vaso Gota"), cartUntouched)],
+    ["Coloca 2 desse no carrinho", inCart(2)],
+    ["Muda para 3", inCart(3)],
+    ["Adiciona também um Apito", inCart(4)],
+    ["Tira o Apito", inCart(3)],
+    ["Pode fechar o pedido", opensCheckout(3)],
+    ["Confirmo", keepsCheckout],
+    ["Qual o prazo de produção?", says(/5 a 7 dias/)],
+    ["Então pode finalizar", opensCheckout(3)],
+  ],
+  [["Quero fechar o pedido", (reply) => (reply.checkout ? "abriu vazio" : "")]],
   [["Quais peças custam até R$ 30?", exactly(inRange(0, 30))]],
   [["Quais peças custam entre 50 e 80 reais?", exactly(inRange(50, 80))]],
   [["Qual a peça mais cara da loja?", includes(byPrice.at(-1).name)]],
@@ -153,6 +179,7 @@ let asked = 0;
 let failures = 0;
 for (const conversation of conversations) {
   let previous;
+  let cartId;
   for (const [message, check] of conversation) {
     await sleep(1500);
     asked += 1;
@@ -160,12 +187,13 @@ for (const conversation of conversations) {
     try {
       const response = await post(
         "/api/chat",
-        { sessionId: previous?.sessionId, message },
+        { sessionId: previous?.sessionId, cartId, message },
         cookie,
       );
       const { data } = await response.json();
       problem = check(data, previous);
       previous = data;
+      cartId = data.cart?.id ?? cartId;
       console.log(
         `${problem ? "ERRO" : "ok  "} ${message}\n     ${data.answer}`,
       );
