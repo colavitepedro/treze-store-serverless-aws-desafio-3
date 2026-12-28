@@ -9,7 +9,24 @@
     "imageMedium": "/assets/images/products/vasos-esculturais-400.webp",
     "imageSmall": "/assets/images/products/vasos-esculturais-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Vaso branco de paredes onduladas em espiral diante de uma janela"
+    "alt": "Vaso branco de paredes onduladas em espiral diante de uma janela",
+    "details": "As ondas sobem em espiral da base até a boca, que termina aberta em pontas. Com luz de lado, o desenho das paredes aparece também na sombra.",
+    "uses": [
+      "Aparador perto da janela",
+      "Arranjo de flores secas",
+      "Prateleira com outros vasos"
+    ],
+    "tags": ["vaso", "decoração", "espiral", "impressão 3d"],
+    "faq": [
+      {
+        "question": "O anúncio é de um vaso ou de um conjunto?",
+        "answer": "De um vaso, o que aparece na foto."
+      },
+      {
+        "question": "Onde ele aparece melhor?",
+        "answer": "Perto de uma janela ou luminária. A luz de lado marca as ondas e a sombra."
+      }
+    ]
   },
   {
     "id": "vaso-espiral",
@@ -21,7 +38,32 @@
     "imageMedium": "/assets/images/products/vaso-espiral-400.webp",
     "imageSmall": "/assets/images/products/vaso-espiral-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Vaso verde com gomos em espiral sobre fundo claro"
+    "alt": "Vaso verde com gomos em espiral sobre fundo claro",
+    "details": "Os gomos começam na base e giram até a boca. Vire o vaso um pouco e o desenho já é outro.",
+    "uses": [
+      "Centro da mesa de jantar",
+      "Canto da estante",
+      "Galhos secos altos"
+    ],
+    "tags": [
+      "vaso",
+      "decoração",
+      "espiral",
+      "impressão 3d",
+      "design moderno",
+      "artesanato",
+      "plantas artificiais"
+    ],
+    "faq": [
+      {
+        "question": "Ele é igual de todos os lados?",
+        "answer": "Os gomos se repetem em toda a volta, mas a torção muda de aspecto conforme o ângulo."
+      },
+      {
+        "question": "Que formato ele tem?",
+        "answer": "Corpo bojudo, com a boca mais estreita que o meio."
+      }
+    ]
   },
   {
     "id": "vaso-gota",
@@ -33,7 +75,24 @@
     "imageMedium": "/assets/images/products/vaso-gota-400.webp",
     "imageSmall": "/assets/images/products/vaso-gota-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Vaso laranja em forma de gota com uma flor seca, sobre almofada estampada"
+    "alt": "Vaso laranja em forma de gota com uma flor seca, sobre almofada estampada",
+    "details": "A boca segura um galho seco ou uma flor só, sem precisar de arranjo. Cabe onde um buquê não caberia.",
+    "uses": [
+      "Uma flor na mesa de cabeceira",
+      "Galho seco no lavabo",
+      "Lembrança para quem gosta de flores"
+    ],
+    "tags": ["vaso gota", "decoração", "galho seco", "flor"],
+    "faq": [
+      {
+        "question": "Cabe um buquê?",
+        "answer": "Não. A boca foi pensada para um galho seco ou uma flor só."
+      },
+      {
+        "question": "Ele é grande?",
+        "answer": "Não, é um vaso pequeno, em forma de gota."
+      }
+    ]
   },
   {
     "id": "cachepo-relevo",
@@ -45,7 +104,32 @@
     "imageMedium": "/assets/images/products/cachepo-relevo-400.webp",
     "imageSmall": "/assets/images/products/cachepo-relevo-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Cachepô verde com macacos em relevo sobre base de corte quadriculada"
+    "alt": "Cachepô verde com macacos em relevo sobre base de corte quadriculada",
+    "details": "Os macaquinhos dão a volta inteira no copo, então não existe lado de trás. Recebe plantas pequenas, como um tempero ou um cacto.",
+    "uses": [
+      "Manjericão na bancada da cozinha",
+      "Cacto pequeno na janela",
+      "Quarto com tema de selva"
+    ],
+    "tags": [
+      "cachepô",
+      "relevo",
+      "decoração",
+      "ervas",
+      "cacto",
+      "cozinha",
+      "sala"
+    ],
+    "faq": [
+      {
+        "question": "Que planta combina com ele?",
+        "answer": "Ervas de cozinha e cactos pequenos."
+      },
+      {
+        "question": "O relevo aparece só na frente?",
+        "answer": "Não. Os macaquinhos estão por toda a volta."
+      }
+    ]
   },
   {
     "id": "escultura-no-trifolio",
@@ -57,7 +141,32 @@
     "imageMedium": "/assets/images/products/escultura-no-trifolio-400.webp",
     "imageSmall": "/assets/images/products/escultura-no-trifolio-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Escultura branca translúcida em forma de nó trifólio sobre madeira"
+    "alt": "Escultura branca translúcida em forma de nó trifólio sobre madeira",
+    "details": "O trifólio é o nó mais simples que existe na matemática: uma linha fechada que se cruza três vezes e não se desfaz. Aqui ele vira um laço translúcido.",
+    "uses": [
+      "Mesa de quem ensina matemática",
+      "Estante com luz por trás",
+      "Presente de formatura em exatas"
+    ],
+    "tags": [
+      "decoração",
+      "escultura",
+      "design",
+      "moderna",
+      "arte",
+      "minimalista",
+      "presente"
+    ],
+    "faq": [
+      {
+        "question": "O que é um nó trifólio?",
+        "answer": "É o nó mais simples da matemática: um laço fechado com três cruzamentos."
+      },
+      {
+        "question": "Ele é transparente?",
+        "answer": "É translúcido: a luz passa, mas não dá para ver com nitidez através dele."
+      }
+    ]
   },
   {
     "id": "esfera-voronoi",
@@ -69,7 +178,32 @@
     "imageMedium": "/assets/images/products/esfera-voronoi-400.webp",
     "imageSmall": "/assets/images/products/esfera-voronoi-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Esfera preta vazada com padrão de células sobre fundo branco"
+    "alt": "Esfera preta vazada com padrão de células sobre fundo branco",
+    "details": "O padrão de Voronoi divide a superfície em células irregulares, como as manchas de uma girafa. Vazada, a esfera desenha essa rede de sombras na mesa quando recebe luz de lado.",
+    "uses": [
+      "Ao lado de uma luminária",
+      "Aparador da entrada",
+      "Presente para arquitetos e designers"
+    ],
+    "tags": [
+      "esfera",
+      "voronoi",
+      "decoração",
+      "iluminação",
+      "sombras",
+      "arte",
+      "design"
+    ],
+    "faq": [
+      {
+        "question": "O que é Voronoi?",
+        "answer": "É uma forma de dividir uma superfície em células irregulares, vista em manchas de girafa e asas de libélula."
+      },
+      {
+        "question": "Como fazer a sombra aparecer?",
+        "answer": "Ilumine a esfera de lado, com uma luminária ou o sol da janela."
+      }
+    ]
   },
   {
     "id": "arvore-esqueleto",
@@ -81,7 +215,33 @@
     "imageMedium": "/assets/images/products/arvore-esqueleto-400.webp",
     "imageSmall": "/assets/images/products/arvore-esqueleto-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Miniatura de árvore branca de galhos secos sobre fundo preto"
+    "alt": "Miniatura de árvore branca de galhos secos sobre fundo preto",
+    "details": "Só tronco e galhos, retorcidos como árvore no inverno. Contra uma parede clara, o contorno aparece inteiro.",
+    "uses": [
+      "Estante com fundo claro",
+      "Mesa de escritório",
+      "Cenário de miniaturas"
+    ],
+    "tags": [
+      "decoração",
+      "árvore",
+      "galhos",
+      "moderna",
+      "minimalista",
+      "mesa",
+      "prateleira",
+      "escritório"
+    ],
+    "faq": [
+      {
+        "question": "Ela tem folhas?",
+        "answer": "Não. São só os galhos, retorcidos e à mostra."
+      },
+      {
+        "question": "É de chão ou de mesa?",
+        "answer": "De mesa. A escala é para mesa ou estante."
+      }
+    ]
   },
   {
     "id": "escultura-no-oito",
@@ -93,7 +253,30 @@
     "imageMedium": "/assets/images/products/escultura-no-oito-400.webp",
     "imageSmall": "/assets/images/products/escultura-no-oito-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Escultura branca esférica de lâminas curvas sobre fundo preto"
+    "alt": "Escultura branca esférica de lâminas curvas sobre fundo preto",
+    "details": "Em vez de mostrar o nó, a peça mostra o espaço em volta dele. O resultado é uma esfera de lâminas curvas que muda a cada ângulo.",
+    "uses": [
+      "Peça única no aparador",
+      "Presente para matemáticos",
+      "Sala de aula de geometria"
+    ],
+    "tags": [
+      "decoração",
+      "escultura",
+      "nó em oito",
+      "arte moderna",
+      "presente criativo"
+    ],
+    "faq": [
+      {
+        "question": "O que a peça representa?",
+        "answer": "O complemento do nó em oito: tudo que sobra no espaço quando se tira o nó."
+      },
+      {
+        "question": "Dá para reconhecer o nó?",
+        "answer": "Ele aparece como o vazio entre as lâminas curvas."
+      }
+    ]
   },
   {
     "id": "arandela-geodesica",
@@ -105,7 +288,30 @@
     "imageMedium": "/assets/images/products/arandela-geodesica-400.webp",
     "imageSmall": "/assets/images/products/arandela-geodesica-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Arandela branca em malha geodésica acesa, com raios de luz ao redor"
+    "alt": "Arandela branca em malha geodésica acesa, com raios de luz ao redor",
+    "details": "A malha fina da cúpula recorta a luz e joga raios pela parede. Apagada, ela ainda mostra a trama de triângulos das cúpulas geodésicas.",
+    "uses": ["Parede do corredor", "Canto de leitura", "Cabeceira da cama"],
+    "tags": [
+      "arandela",
+      "geodésica",
+      "decoração",
+      "iluminação",
+      "moderna",
+      "minimalista",
+      "luz",
+      "raios",
+      "luminária"
+    ],
+    "faq": [
+      {
+        "question": "O que está incluído?",
+        "answer": "O anúncio é da cúpula. Para saber de lâmpada e encaixe, escreva no campo de observação ao finalizar o pedido."
+      },
+      {
+        "question": "Que efeito ela faz acesa?",
+        "answer": "A malha espalha a luz em raios pela parede."
+      }
+    ]
   },
   {
     "id": "casa-de-gengibre",
@@ -117,7 +323,32 @@
     "imageMedium": "/assets/images/products/casa-de-gengibre-400.webp",
     "imageSmall": "/assets/images/products/casa-de-gengibre-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Casa de biscoito de gengibre colorida sobre fundo branco"
+    "alt": "Casa de biscoito de gengibre colorida sobre fundo branco",
+    "details": "Tem o telhado nevado e os confeitos da casinha de biscoito, sem farelo e sem formiga. Guarde com os enfeites e ela volta no ano seguinte.",
+    "uses": [
+      "Centro da mesa da ceia",
+      "Vila de Natal na estante",
+      "Lembrança para quem faz biscoitos"
+    ],
+    "tags": [
+      "natal",
+      "decoração",
+      "casinha",
+      "gengibre",
+      "biscoito",
+      "festivo",
+      "natalino"
+    ],
+    "faq": [
+      {
+        "question": "É de comer?",
+        "answer": "Não. É uma peça impressa em 3D que imita a casinha de biscoito."
+      },
+      {
+        "question": "Os confeitos são coloridos?",
+        "answer": "Sim, os da fachada são coloridos, e o telhado é nevado."
+      }
+    ]
   },
   {
     "id": "papai-noel",
@@ -129,7 +360,32 @@
     "imageMedium": "/assets/images/products/papai-noel-400.webp",
     "imageSmall": "/assets/images/products/papai-noel-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Figura de Papai Noel de braços abertos sobre base branca, em fundo branco"
+    "alt": "Figura de Papai Noel de braços abertos sobre base branca, em fundo branco",
+    "details": "Está de braços abertos, como quem recebe visita, em pé sobre uma base redonda. A pintura é em vermelho e branco.",
+    "uses": [
+      "Aparador da entrada em dezembro",
+      "Ao lado da árvore de Natal",
+      "Mesa das crianças na ceia"
+    ],
+    "tags": [
+      "natal",
+      "decoração",
+      "papai noel",
+      "impressão 3d",
+      "enfeite",
+      "presente",
+      "festivo"
+    ],
+    "faq": [
+      {
+        "question": "Ele fica em pé sozinho?",
+        "answer": "Sim, está sobre uma base redonda."
+      },
+      {
+        "question": "Quais são as cores?",
+        "answer": "Vermelho e branco."
+      }
+    ]
   },
   {
     "id": "treno-do-papai-noel",
@@ -141,7 +397,32 @@
     "imageMedium": "/assets/images/products/treno-do-papai-noel-400.webp",
     "imageSmall": "/assets/images/products/treno-do-papai-noel-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Trenó vermelho com esquis prateados sobre fundo branco"
+    "alt": "Trenó vermelho com esquis prateados sobre fundo branco",
+    "details": "O trenó é vermelho, com esquis curvos e acabamento prateado. Vai bem na mesa da ceia, sozinho ou perto do Papai Noel da loja.",
+    "uses": [
+      "Mesa da ceia",
+      "Embaixo da árvore de Natal",
+      "Cena com o Papai Noel"
+    ],
+    "tags": [
+      "natal",
+      "decoração",
+      "trenó",
+      "papai noel",
+      "festivo",
+      "mesa",
+      "enfeite"
+    ],
+    "faq": [
+      {
+        "question": "O Papai Noel vem junto?",
+        "answer": "Não. Ele é vendido separado, na categoria Natal."
+      },
+      {
+        "question": "Que cor é o trenó?",
+        "answer": "Vermelho, com acabamento prateado."
+      }
+    ]
   },
   {
     "id": "boneco-de-neve",
@@ -153,7 +434,24 @@
     "imageMedium": "/assets/images/products/boneco-de-neve-400.webp",
     "imageSmall": "/assets/images/products/boneco-de-neve-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Boneco de neve branco de cartola preta sobre fundo branco"
+    "alt": "Boneco de neve branco de cartola preta sobre fundo branco",
+    "details": "De cartola preta e braços de galho, do jeito que se desenha boneco de neve. É para quem nunca viu neve, mas faz questão dela em dezembro.",
+    "uses": [
+      "Peitoril da janela",
+      "Mesa de trabalho em dezembro",
+      "Vila de Natal na estante"
+    ],
+    "tags": ["boneco de neve", "natal", "decoração", "cartola", "galho"],
+    "faq": [
+      {
+        "question": "Do que são os braços?",
+        "answer": "Têm formato de galho, como nos bonecos de neve de verdade."
+      },
+      {
+        "question": "Que cor é a cartola?",
+        "answer": "É preta."
+      }
+    ]
   },
   {
     "id": "lanterna-bolhas",
@@ -165,7 +463,24 @@
     "imageMedium": "/assets/images/products/lanterna-bolhas-400.webp",
     "imageSmall": "/assets/images/products/lanterna-bolhas-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Lanterna branca com superfície em bolhas sobre fundo cinza"
+    "alt": "Lanterna branca com superfície em bolhas sobre fundo cinza",
+    "details": "A superfície em bolhas quebra a luz da vela e deixa o brilho difuso. Funciona com vela de réchaud, aquela baixinha.",
+    "uses": [
+      "Mesa da ceia de Natal",
+      "Varanda à noite",
+      "Jantar à luz de vela"
+    ],
+    "tags": ["lanterna", "natal", "decoração", "bolhas", "luz difusa"],
+    "faq": [
+      {
+        "question": "Que vela eu uso?",
+        "answer": "Vela de réchaud. Não deixe a vela acesa sem ninguém por perto."
+      },
+      {
+        "question": "Serve só para o Natal?",
+        "answer": "Não. Está na categoria Natal, mas o desenho em bolhas não tem tema."
+      }
+    ]
   },
   {
     "id": "floco-de-neve",
@@ -177,7 +492,24 @@
     "imageMedium": "/assets/images/products/floco-de-neve-400.webp",
     "imageSmall": "/assets/images/products/floco-de-neve-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Floco de neve branco de seis pontas sobre fundo branco"
+    "alt": "Floco de neve branco de seis pontas sobre fundo branco",
+    "details": "É vazado e tem seis pontas, como os flocos de verdade. Uma fita já basta para pendurar.",
+    "uses": [
+      "Árvore de Natal",
+      "Janela da sala",
+      "Etiqueta em embrulho de presente"
+    ],
+    "tags": ["natal", "decoração", "floco de neve", "enfeite"],
+    "faq": [
+      {
+        "question": "Quantos flocos vêm?",
+        "answer": "O anúncio é de um floco. Para mais, aumente a quantidade no carrinho."
+      },
+      {
+        "question": "Dá para pendurar?",
+        "answer": "Sim. Como é vazado, dá para passar uma fita por ele."
+      }
+    ]
   },
   {
     "id": "tigela-ondulada",
@@ -189,7 +521,32 @@
     "imageMedium": "/assets/images/products/tigela-ondulada-400.webp",
     "imageSmall": "/assets/images/products/tigela-ondulada-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Tigela verde de borda ondulada sobre fundo claro"
+    "alt": "Tigela verde de borda ondulada sobre fundo claro",
+    "details": "A borda sobe e desce em ondas em toda a volta. Resolve aquele canto da entrada onde chave, moeda e fone vivem soltos.",
+    "uses": [
+      "Chaves na entrada de casa",
+      "Castanhas na mesa de centro",
+      "Miudezas na cômoda"
+    ],
+    "tags": [
+      "tigela",
+      "organização",
+      "cozinha",
+      "borda ondulada",
+      "impressão 3d",
+      "decoração",
+      "utensílios"
+    ],
+    "faq": [
+      {
+        "question": "O que cabe nela?",
+        "answer": "Frutas secas, chaves e miudezas."
+      },
+      {
+        "question": "A borda é reta?",
+        "answer": "Não, é ondulada em toda a volta."
+      }
+    ]
   },
   {
     "id": "cortador-coracao",
@@ -201,7 +558,24 @@
     "imageMedium": "/assets/images/products/cortador-coracao-400.webp",
     "imageSmall": "/assets/images/products/cortador-coracao-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Cortador de biscoito vermelho em forma de coração sobre fundo branco"
+    "alt": "Cortador de biscoito vermelho em forma de coração sobre fundo branco",
+    "details": "Faz o coração clássico, para biscoito simples ou coberto com glacê.",
+    "uses": [
+      "Biscoitos do Dia dos Namorados",
+      "Café da manhã do Dia das Mães",
+      "Lembrancinha de casamento"
+    ],
+    "tags": ["cozinha", "decoração", "festa", "coração", "biscoitos"],
+    "faq": [
+      {
+        "question": "Como evitar que a massa grude?",
+        "answer": "Passe o cortador na farinha antes de cada corte."
+      },
+      {
+        "question": "O biscoito mantém o formato?",
+        "answer": "Mantém melhor se a massa for gelada antes de ir ao forno."
+      }
+    ]
   },
   {
     "id": "cortador-porquinho",
@@ -213,7 +587,24 @@
     "imageMedium": "/assets/images/products/cortador-porquinho-400.webp",
     "imageSmall": "/assets/images/products/cortador-porquinho-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Cortador de biscoito rosa em forma de porquinho sobre fundo branco"
+    "alt": "Cortador de biscoito rosa em forma de porquinho sobre fundo branco",
+    "details": "Corta o contorno do porquinho com focinho e rabinho. Dá para deixar liso ou caprichar no glacê rosa.",
+    "uses": [
+      "Festa com tema de fazendinha",
+      "Biscoito com as crianças",
+      "Lembrancinha de aniversário"
+    ],
+    "tags": ["cozinha", "festa infantil", "desenho animado", "biscoitos"],
+    "faq": [
+      {
+        "question": "O focinho e o rabinho aparecem?",
+        "answer": "Sim, os dois fazem parte do desenho."
+      },
+      {
+        "question": "Como evitar que a massa grude?",
+        "answer": "Passe o cortador na farinha antes de cada corte."
+      }
+    ]
   },
   {
     "id": "cortador-arvore",
@@ -225,7 +616,31 @@
     "imageMedium": "/assets/images/products/cortador-arvore-400.webp",
     "imageSmall": "/assets/images/products/cortador-arvore-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Cortador de biscoito verde em forma de árvore de Natal sobre fundo branco"
+    "alt": "Cortador de biscoito verde em forma de árvore de Natal sobre fundo branco",
+    "details": "O pinheiro sai pronto para ganhar glacê verde e confeito. Com um furo no topo antes de assar, o biscoito vira enfeite de árvore.",
+    "uses": [
+      "Fornada de Natal",
+      "Biscoito para pendurar na árvore",
+      "Presente feito em casa"
+    ],
+    "tags": [
+      "cortador",
+      "natal",
+      "biscoitos",
+      "decoração",
+      "festas",
+      "cozinha"
+    ],
+    "faq": [
+      {
+        "question": "Dá para pendurar os biscoitos?",
+        "answer": "Sim. Faça um furo no topo da massa antes de assar."
+      },
+      {
+        "question": "Que formato ele corta?",
+        "answer": "Um pinheiro de Natal."
+      }
+    ]
   },
   {
     "id": "gato-espreguicando",
@@ -237,7 +652,30 @@
     "imageMedium": "/assets/images/products/gato-espreguicando-400.webp",
     "imageSmall": "/assets/images/products/gato-espreguicando-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Gato verde esticado se espreguiçando, sobre fundo branco"
+    "alt": "Gato verde esticado se espreguiçando, sobre fundo branco",
+    "details": "Pego no meio da espreguiçada, esticado e com o rabo para cima. Quem tem gato vai reconhecer a cena.",
+    "uses": [
+      "Ao lado do teclado",
+      "Prateleira do quarto",
+      "Presente para quem tem gato"
+    ],
+    "tags": [
+      "gato",
+      "decoração",
+      "impressão 3d",
+      "presente",
+      "amantes de animais"
+    ],
+    "faq": [
+      {
+        "question": "Em que pose ele está?",
+        "answer": "Esticado, no meio da espreguiçada, com o rabo para cima."
+      },
+      {
+        "question": "Combina com outro gato da loja?",
+        "answer": "Sim, com o Gato Sentado, também na categoria Bichos."
+      }
+    ]
   },
   {
     "id": "axolote-articulado",
@@ -249,7 +687,32 @@
     "imageMedium": "/assets/images/products/axolote-articulado-400.webp",
     "imageSmall": "/assets/images/products/axolote-articulado-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Axolote articulado azul e rosa sobre tecido estampado"
+    "alt": "Axolote articulado azul e rosa sobre tecido estampado",
+    "details": "O corpo é dividido em segmentos que se dobram e balançam na mão. É difícil deixar parado em cima da mesa.",
+    "uses": [
+      "Ocupar as mãos durante uma reunião",
+      "Mesa de trabalho",
+      "Presente para fãs de axolote"
+    ],
+    "tags": [
+      "axolote",
+      "brinquedo",
+      "decoração",
+      "impressão 3d",
+      "interativo",
+      "presente",
+      "criativo"
+    ],
+    "faq": [
+      {
+        "question": "Ele se mexe mesmo?",
+        "answer": "Sim. O corpo é segmentado, dobra e balança na mão."
+      },
+      {
+        "question": "O que é um axolote?",
+        "answer": "Um anfíbio mexicano que passa a vida toda com cara de filhote."
+      }
+    ]
   },
   {
     "id": "elefante",
@@ -261,7 +724,32 @@
     "imageMedium": "/assets/images/products/elefante-400.webp",
     "imageSmall": "/assets/images/products/elefante-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Elefante verde sobre uma bancada de madeira"
+    "alt": "Elefante verde sobre uma bancada de madeira",
+    "details": "A tromba longa e as orelhas grandes dão o contorno, reconhecível até de longe. É para mesa ou estante.",
+    "uses": [
+      "Estante de livros",
+      "Quarto com tema de safári",
+      "Mesa de trabalho"
+    ],
+    "tags": [
+      "elefante",
+      "decoração",
+      "bichos",
+      "tromba longa",
+      "orelhas grandes",
+      "impressão 3d",
+      "presente"
+    ],
+    "faq": [
+      {
+        "question": "Onde ele fica?",
+        "answer": "Em mesa ou estante."
+      },
+      {
+        "question": "O que chama atenção nele?",
+        "answer": "A tromba longa e as orelhas grandes."
+      }
+    ]
   },
   {
     "id": "polvo",
@@ -273,7 +761,24 @@
     "imageMedium": "/assets/images/products/polvo-400.webp",
     "imageSmall": "/assets/images/products/polvo-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Polvo branco de tentáculos enrolados sobre fundo preto"
+    "alt": "Polvo branco de tentáculos enrolados sobre fundo preto",
+    "details": "Cada tentáculo termina enrolado, então ele muda conforme o lado que fica para a frente.",
+    "uses": [
+      "Banheiro com tema de mar",
+      "Mesa de trabalho",
+      "Lembrança para quem mergulha"
+    ],
+    "tags": ["polvo", "tentaculos", "decoração", "lembrancinha", "acessorio"],
+    "faq": [
+      {
+        "question": "Como são os tentáculos?",
+        "answer": "Enrolados nas pontas."
+      },
+      {
+        "question": "Combina com algum tema?",
+        "answer": "Com fundo do mar: quarto infantil, banheiro ou casa de praia."
+      }
+    ]
   },
   {
     "id": "urso-trelica",
@@ -285,7 +790,24 @@
     "imageMedium": "/assets/images/products/urso-trelica-400.webp",
     "imageSmall": "/assets/images/products/urso-trelica-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Urso vermelho sentado com corpo em malha vazada sobre fundo claro"
+    "alt": "Urso vermelho sentado com corpo em malha vazada sobre fundo claro",
+    "details": "O ursinho é todo em malha, sem parede fechada: dá para ver através dele.",
+    "uses": [
+      "Estante do quarto infantil",
+      "Presente de chá de bebê",
+      "Perto de uma luminária"
+    ],
+    "tags": ["urso treliça", "ursinho", "decoração", "presente", "brinquedo"],
+    "faq": [
+      {
+        "question": "O corpo é fechado?",
+        "answer": "Não. Ele é todo em malha vazada."
+      },
+      {
+        "question": "Ele fica sentado?",
+        "answer": "Sim, a pose é sentada."
+      }
+    ]
   },
   {
     "id": "gato-sentado",
@@ -297,7 +819,24 @@
     "imageMedium": "/assets/images/products/gato-sentado-400.webp",
     "imageSmall": "/assets/images/products/gato-sentado-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Gato sentado claro sobre base de corte quadriculada"
+    "alt": "Gato sentado claro sobre base de corte quadriculada",
+    "details": "Sentado e de orelhas em pé, como gato que ouviu o pacote de ração. Fica na estante ou ao lado do monitor.",
+    "uses": [
+      "Ao lado do monitor",
+      "Estante de livros",
+      "Presente para quem tem gato"
+    ],
+    "tags": ["gato", "decoração", "estante", "mesa", "impressão 3d"],
+    "faq": [
+      {
+        "question": "Em que pose ele está?",
+        "answer": "Sentado, com as orelhas em pé."
+      },
+      {
+        "question": "Combina com outro gato da loja?",
+        "answer": "Sim, com o Gato se Espreguiçando, também na categoria Bichos."
+      }
+    ]
   },
   {
     "id": "barco-pop-pop",
@@ -309,7 +848,32 @@
     "imageMedium": "/assets/images/products/barco-pop-pop-400.webp",
     "imageSmall": "/assets/images/products/barco-pop-pop-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Barco de brinquedo laranja de casco aberto sobre fundo preto"
+    "alt": "Barco de brinquedo laranja de casco aberto sobre fundo preto",
+    "details": "O nome vem do barulho que os barquinhos a vapor de brinquedo faziam. Este repete o casco aberto deles.",
+    "uses": [
+      "Estante de brinquedos antigos",
+      "Quarto com tema náutico",
+      "Presente para quem coleciona barcos"
+    ],
+    "tags": [
+      "brinquedo",
+      "barco",
+      "pop-pop",
+      "diversão",
+      "educativo",
+      "brincar",
+      "aquático"
+    ],
+    "faq": [
+      {
+        "question": "De onde vem o nome?",
+        "answer": "Do barulho dos antigos barquinhos a vapor de brinquedo."
+      },
+      {
+        "question": "Como é o casco?",
+        "answer": "Aberto, no formato dos antigos barcos pop-pop."
+      }
+    ]
   },
   {
     "id": "caminhao-cacamba",
@@ -321,7 +885,33 @@
     "imageMedium": "/assets/images/products/caminhao-cacamba-400.webp",
     "imageSmall": "/assets/images/products/caminhao-cacamba-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Caminhão de brinquedo branco com caçamba, ao ar livre"
+    "alt": "Caminhão de brinquedo branco com caçamba, ao ar livre",
+    "details": "A caçamba bascula: carrega, levanta e despeja. As rodas são grandes, como as de caminhão de obra.",
+    "uses": [
+      "Brincadeira de obra",
+      "Carregar blocos e bolinhas",
+      "Presente para quem gosta de caminhão"
+    ],
+    "tags": [
+      "brinquedo",
+      "caminhão",
+      "caçamba",
+      "rodas grandes",
+      "brincar",
+      "presente",
+      "decoração",
+      "carro"
+    ],
+    "faq": [
+      {
+        "question": "A caçamba levanta?",
+        "answer": "Sim, ela é basculante."
+      },
+      {
+        "question": "Como são as rodas?",
+        "answer": "Grandes, como as de um caminhão de obra."
+      }
+    ]
   },
   {
     "id": "apito",
@@ -333,7 +923,28 @@
     "imageMedium": "/assets/images/products/apito-400.webp",
     "imageSmall": "/assets/images/products/apito-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Apito branco sobre superfície clara"
+    "alt": "Apito branco sobre superfície clara",
+    "details": "Cabe no bolso e tem argola para o cordão. Serve para chamar o time, o cachorro ou a turma da trilha.",
+    "uses": ["Treino de futebol", "Trilha em grupo", "Gincana de escola"],
+    "tags": [
+      "apito",
+      "bolso",
+      "argola",
+      "cordão",
+      "brinquedo",
+      "esporte",
+      "atividade"
+    ],
+    "faq": [
+      {
+        "question": "Vem com cordão?",
+        "answer": "Vem com a argola para prender o seu."
+      },
+      {
+        "question": "Cabe no bolso?",
+        "answer": "Sim, é um apito de bolso."
+      }
+    ]
   },
   {
     "id": "rolamento-arco-iris",
@@ -345,7 +956,32 @@
     "imageMedium": "/assets/images/products/rolamento-arco-iris-400.webp",
     "imageSmall": "/assets/images/products/rolamento-arco-iris-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Rolamento de esferas em degradê arco-íris sobre fundo branco"
+    "alt": "Rolamento de esferas em degradê arco-íris sobre fundo branco",
+    "details": "As esferas correm por dentro e o anel gira solto na mão. As cores passam de uma para a outra em degradê.",
+    "uses": [
+      "Ocupar as mãos durante uma ligação",
+      "Mesa de trabalho",
+      "Mostrar como funciona um rolamento"
+    ],
+    "tags": [
+      "brinquedo",
+      "rolamento",
+      "arco-íris",
+      "colorido",
+      "diversão",
+      "brincar",
+      "decoração"
+    ],
+    "faq": [
+      {
+        "question": "Ele gira de verdade?",
+        "answer": "Sim, é um rolamento de esferas que gira solto na mão."
+      },
+      {
+        "question": "As cores são separadas?",
+        "answer": "Não, elas mudam em degradê."
+      }
+    ]
   },
   {
     "id": "triquetras-duplas",
@@ -357,7 +993,31 @@
     "imageMedium": "/assets/images/products/triquetras-duplas-400.webp",
     "imageSmall": "/assets/images/products/triquetras-duplas-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Três triquetras duplas em branco, vermelho, azul e amarelo sobre fundo escuro"
+    "alt": "Três triquetras duplas em branco, vermelho, azul e amarelo sobre fundo escuro",
+    "details": "A triquetra é o nó celta de três laços, sem começo nem fim. São três peças, uma de cada cor.",
+    "uses": [
+      "Presente para fãs de cultura celta",
+      "Mesa de centro",
+      "Prateleira de coleção"
+    ],
+    "tags": [
+      "brinquedo",
+      "decoração",
+      "triquetras",
+      "celta",
+      "três laços",
+      "colorido"
+    ],
+    "faq": [
+      {
+        "question": "Quantas peças vêm?",
+        "answer": "Três triquetras duplas, em cores diferentes."
+      },
+      {
+        "question": "O que é uma triquetra?",
+        "answer": "Um nó celta formado por três laços contínuos."
+      }
+    ]
   },
   {
     "id": "labirinto-10x10",
@@ -369,7 +1029,33 @@
     "imageMedium": "/assets/images/products/labirinto-10x10-400.webp",
     "imageSmall": "/assets/images/products/labirinto-10x10-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Labirinto quadrado verde sobre fundo claro"
+    "alt": "Labirinto quadrado verde sobre fundo claro",
+    "details": "São cem casas entre a entrada e a saída. Percorra com o dedo ou solte uma bolinha e incline até ela chegar.",
+    "uses": [
+      "Sala de espera",
+      "Disputa de tempo entre amigos",
+      "Viagem de carro"
+    ],
+    "tags": [
+      "labirinto",
+      "quebra-cabeça",
+      "jogo",
+      "desafio",
+      "diversão",
+      "brincadeira",
+      "casa",
+      "quadrado"
+    ],
+    "faq": [
+      {
+        "question": "Como se joga?",
+        "answer": "Percorrendo o caminho com o dedo ou com uma bolinha."
+      },
+      {
+        "question": "É mais difícil que o labirinto menor?",
+        "answer": "Sim. Tem mais casas, então o caminho é mais longo."
+      }
+    ]
   },
   {
     "id": "labirinto-8x8",
@@ -381,7 +1067,32 @@
     "imageMedium": "/assets/images/products/labirinto-8x8-400.webp",
     "imageSmall": "/assets/images/products/labirinto-8x8-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Labirinto quadrado verde menor sobre fundo claro"
+    "alt": "Labirinto quadrado verde menor sobre fundo claro",
+    "details": "É o labirinto para começar: menos casas e uma partida mais rápida que a do modelo maior.",
+    "uses": [
+      "Primeiro labirinto da criança",
+      "Pausa entre tarefas",
+      "Disputa de tempo"
+    ],
+    "tags": [
+      "labirinto",
+      "quebra-cabeça",
+      "jogo",
+      "desafio",
+      "sala de jogos",
+      "decoração",
+      "brincadeira"
+    ],
+    "faq": [
+      {
+        "question": "Qual a diferença para o maior?",
+        "answer": "Este tem menos casas e é mais rápido de resolver."
+      },
+      {
+        "question": "Como se joga?",
+        "answer": "Percorrendo o caminho com o dedo ou com uma bolinha."
+      }
+    ]
   },
   {
     "id": "quebra-cabeca-tartaruga",
@@ -393,7 +1104,24 @@
     "imageMedium": "/assets/images/products/quebra-cabeca-tartaruga-400.webp",
     "imageSmall": "/assets/images/products/quebra-cabeca-tartaruga-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Peças laranja de quebra-cabeça em forma de tartaruga encaixadas, sobre fundo roxo"
+    "alt": "Peças laranja de quebra-cabeça em forma de tartaruga encaixadas, sobre fundo roxo",
+    "details": "Todas as peças têm forma de tartaruga e, encaixadas, não deixam vão. É o mesmo princípio dos desenhos de Escher.",
+    "uses": [
+      "Mesa de centro para mexer",
+      "Aula sobre mosaicos",
+      "Montar em dupla"
+    ],
+    "tags": ["quebra-cabeça", "tartaruga", "jogo", "brinquedo"],
+    "faq": [
+      {
+        "question": "Tem um desenho certo para montar?",
+        "answer": "As peças são iguais no formato e se encaixam sem deixar vão, então o desenho cresce como você quiser."
+      },
+      {
+        "question": "Que forma têm as peças?",
+        "answer": "De tartaruga."
+      }
+    ]
   },
   {
     "id": "bola-quebra-cabeca",
@@ -405,7 +1133,24 @@
     "imageMedium": "/assets/images/products/bola-quebra-cabeca-400.webp",
     "imageSmall": "/assets/images/products/bola-quebra-cabeca-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Esfera azul de peças encaixadas sobre fundo branco"
+    "alt": "Esfera azul de peças encaixadas sobre fundo branco",
+    "details": "As peças se travam umas nas outras até fechar a esfera. O desafio é achar a ordem.",
+    "uses": [
+      "Desafio na mesa do escritório",
+      "Noite de jogos",
+      "Presente para quem gosta de quebra-cabeça"
+    ],
+    "tags": ["quebra-cabeça", "brinquedo", "educativo", "desafio"],
+    "faq": [
+      {
+        "question": "Precisa de cola?",
+        "answer": "Não. As peças se travam umas nas outras."
+      },
+      {
+        "question": "Que forma ela tem montada?",
+        "answer": "De esfera."
+      }
+    ]
   },
   {
     "id": "esqueleto-dinossauro",
@@ -417,7 +1162,24 @@
     "imageMedium": "/assets/images/products/esqueleto-dinossauro-400.webp",
     "imageSmall": "/assets/images/products/esqueleto-dinossauro-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Esqueleto de dinossauro branco montado junto a uma janela"
+    "alt": "Esqueleto de dinossauro branco montado junto a uma janela",
+    "details": "Os ossos se encaixam um a um até o esqueleto ficar de pé, como em museu. Montado, vai para a estante.",
+    "uses": [
+      "Projeto de fim de semana",
+      "Quarto com tema de dinossauro",
+      "Aula sobre fósseis"
+    ],
+    "tags": ["dinossauro", "esqueleto", "brinquedo", "educativo", "decoração"],
+    "faq": [
+      {
+        "question": "Vem montado?",
+        "answer": "Não. As peças são encaixadas uma a uma."
+      },
+      {
+        "question": "O que fazer depois de montar?",
+        "answer": "Ele fica exposto na estante, como esqueleto de museu."
+      }
+    ]
   },
   {
     "id": "mini-barco-benchy",
@@ -429,7 +1191,31 @@
     "imageMedium": "/assets/images/products/mini-barco-benchy-400.webp",
     "imageSmall": "/assets/images/products/mini-barco-benchy-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Barco Benchy azul-acinzentado sobre mesa de madeira"
+    "alt": "Barco Benchy azul-acinzentado sobre mesa de madeira",
+    "details": "O Benchy é o teste mais famoso da impressão 3D: suas curvas, furos e rampas mostram se a impressora está bem regulada. Quem tem impressora já fez o seu.",
+    "uses": [
+      "Mesa de quem imprime em 3D",
+      "Presente para quem comprou impressora",
+      "Coleção de miniaturas"
+    ],
+    "tags": [
+      "benchy",
+      "colecionável",
+      "decoração",
+      "impressão 3d",
+      "barco",
+      "miniatura"
+    ],
+    "faq": [
+      {
+        "question": "O que é o Benchy?",
+        "answer": "Um barquinho criado para testar impressoras 3D, conhecido no mundo todo."
+      },
+      {
+        "question": "Por que um barco?",
+        "answer": "As curvas, os furos e as rampas dele mostram com facilidade os erros de impressão."
+      }
+    ]
   },
   {
     "id": "dragao",
@@ -441,7 +1227,24 @@
     "imageMedium": "/assets/images/products/dragao-400.webp",
     "imageSmall": "/assets/images/products/dragao-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Dragão branco de asas abertas sobre base, em fundo cinza"
+    "alt": "Dragão branco de asas abertas sobre base, em fundo cinza",
+    "details": "Está de asas abertas sobre uma base redonda, pronto para tomar conta da estante.",
+    "uses": [
+      "Mesa de RPG",
+      "Estante de livros de fantasia",
+      "Presente para quem joga RPG"
+    ],
+    "tags": ["dragão", "colecionável", "decoração", "fantasia", "presente"],
+    "faq": [
+      {
+        "question": "Ele fica em pé sozinho?",
+        "answer": "Sim, está sobre uma base redonda."
+      },
+      {
+        "question": "As asas são abertas?",
+        "answer": "Sim, as duas estão abertas."
+      }
+    ]
   },
   {
     "id": "canhao-do-czar",
@@ -453,7 +1256,31 @@
     "imageMedium": "/assets/images/products/canhao-do-czar-400.webp",
     "imageSmall": "/assets/images/products/canhao-do-czar-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Miniatura de canhão escuro com três balas sobre fundo branco"
+    "alt": "Miniatura de canhão escuro com três balas sobre fundo branco",
+    "details": "O original fica no Kremlin, em Moscou, e é um dos maiores canhões já feitos. A miniatura traz as balas ao lado, como no monumento.",
+    "uses": [
+      "Estante de história",
+      "Aula sobre a Rússia",
+      "Lembrança de viagem"
+    ],
+    "tags": [
+      "canhão do czar",
+      "réplica",
+      "miniatura",
+      "colecionável",
+      "decoração",
+      "presente"
+    ],
+    "faq": [
+      {
+        "question": "As balas vêm junto?",
+        "answer": "Sim, ficam ao lado do canhão."
+      },
+      {
+        "question": "O que quer dizer réplica tátil?",
+        "answer": "Que o relevo foi feito para ser percebido também com as mãos."
+      }
+    ]
   },
   {
     "id": "piramide-maia",
@@ -465,7 +1292,24 @@
     "imageMedium": "/assets/images/products/piramide-maia-400.webp",
     "imageSmall": "/assets/images/products/piramide-maia-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Miniatura cinza de pirâmide maia em degraus"
+    "alt": "Miniatura cinza de pirâmide maia em degraus",
+    "details": "É a pirâmide de Kukulcán, em Chichén Itzá, no México, com os degraus e a escadaria central.",
+    "uses": [
+      "Aula sobre os maias",
+      "Lembrança de viagem ao México",
+      "Estante de monumentos"
+    ],
+    "tags": ["pirâmide maia", "chichén itzá", "miniatura", "colecionável"],
+    "faq": [
+      {
+        "question": "Que pirâmide é essa?",
+        "answer": "A de Kukulcán, em Chichén Itzá, no México."
+      },
+      {
+        "question": "A escadaria aparece?",
+        "answer": "Sim, a escadaria central e os degraus fazem parte da miniatura."
+      }
+    ]
   },
   {
     "id": "bules-de-utah",
@@ -477,7 +1321,29 @@
     "imageMedium": "/assets/images/products/bules-de-utah-400.webp",
     "imageSmall": "/assets/images/products/bules-de-utah-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Dois bules pequenos em cores mescladas sobre fundo branco"
+    "alt": "Dois bules pequenos em cores mescladas sobre fundo branco",
+    "details": "O bule de Utah foi modelado nos anos setenta e virou teste padrão da computação gráfica. Aparece escondido em filmes e jogos até hoje.",
+    "uses": [
+      "Mesa de quem programa",
+      "Presente para artistas de computação gráfica",
+      "Estante de miniaturas"
+    ],
+    "tags": [
+      "bule de utah",
+      "computação gráfica",
+      "impressão 3d",
+      "colecionáveis"
+    ],
+    "faq": [
+      {
+        "question": "Quantos bules vêm?",
+        "answer": "Dois, em cores mescladas."
+      },
+      {
+        "question": "Serve chá?",
+        "answer": "Não. São peças de coleção."
+      }
+    ]
   },
   {
     "id": "celeiro",
@@ -489,7 +1355,32 @@
     "imageMedium": "/assets/images/products/celeiro-400.webp",
     "imageSmall": "/assets/images/products/celeiro-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Maquete de celeiro vermelho com telhado cinza sobre fundo branco"
+    "alt": "Maquete de celeiro vermelho com telhado cinza sobre fundo branco",
+    "details": "Vermelho, de telhado cinza, como os celeiros de fazenda americana. A escala é a de maquete ferroviária.",
+    "uses": [
+      "Maquete de trem",
+      "Diorama de fazenda",
+      "Cenário para miniaturas"
+    ],
+    "tags": [
+      "maquete",
+      "celeiro",
+      "ferroviário",
+      "decoração",
+      "modelismo",
+      "cenário",
+      "escala"
+    ],
+    "faq": [
+      {
+        "question": "De que cor ele é?",
+        "answer": "Vermelho, com telhado cinza."
+      },
+      {
+        "question": "Serve para maquete de trem?",
+        "answer": "Sim, a escala é de maquete ferroviária. Escreva a sua no campo de observação ao finalizar o pedido."
+      }
+    ]
   },
   {
     "id": "casa-de-dois-andares",
@@ -501,7 +1392,32 @@
     "imageMedium": "/assets/images/products/casa-de-dois-andares-400.webp",
     "imageSmall": "/assets/images/products/casa-de-dois-andares-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Maquete de casa bege de dois andares com telhado marrom sobre fundo branco"
+    "alt": "Maquete de casa bege de dois andares com telhado marrom sobre fundo branco",
+    "details": "Janelas e telhado foram detalhados nos dois andares, então ela funciona de perto. Serve de modelo de estudo ou de casa em um cenário.",
+    "uses": [
+      "Trabalho de arquitetura",
+      "Rua de diorama",
+      "Presente de casa nova"
+    ],
+    "tags": [
+      "maquete",
+      "casa",
+      "decoração",
+      "arquitetura",
+      "presente",
+      "modelo",
+      "artesanato"
+    ],
+    "faq": [
+      {
+        "question": "O que tem de detalhe?",
+        "answer": "As janelas e o telhado, nos dois andares."
+      },
+      {
+        "question": "Dá para usar em trabalho de faculdade?",
+        "answer": "Sim, como modelo de estudo. É uma casa pronta, não feita a partir do seu projeto."
+      }
+    ]
   },
   {
     "id": "mesa-e-cadeiras",
@@ -513,7 +1429,26 @@
     "imageMedium": "/assets/images/products/mesa-e-cadeiras-400.webp",
     "imageSmall": "/assets/images/products/mesa-e-cadeiras-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Miniatura de mesa de madeira com duas cadeiras sobre fundo branco"
+    "alt": "Miniatura de mesa de madeira com duas cadeiras sobre fundo branco",
+    "details": "É uma mesa com duas cadeiras de espaldar, em miniatura. Mobília a cozinha da casinha de boneca ou a cena de um diorama.",
+    "uses": ["Casinha de boneca", "Cena de diorama", "Foto de miniaturas"],
+    "tags": [
+      "miniatura",
+      "casinha de boneca",
+      "diorama",
+      "decoração",
+      "brinquedo"
+    ],
+    "faq": [
+      {
+        "question": "Quantas cadeiras vêm?",
+        "answer": "Duas, com a mesa."
+      },
+      {
+        "question": "Serve em qualquer casinha?",
+        "answer": "Depende da escala da casinha. Escreva a sua no campo de observação ao finalizar o pedido."
+      }
+    ]
   },
   {
     "id": "cabine-de-sinalizacao",
@@ -525,7 +1460,24 @@
     "imageMedium": "/assets/images/products/cabine-de-sinalizacao-400.webp",
     "imageSmall": "/assets/images/products/cabine-de-sinalizacao-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Maquete de cabine de sinalização de tijolos marrons com escada externa"
+    "alt": "Maquete de cabine de sinalização de tijolos marrons com escada externa",
+    "details": "Era dessas cabines que se comandavam os sinais e desvios da ferrovia. Esta tem parede de tijolinho e escada do lado de fora.",
+    "uses": [
+      "Maquete ferroviária em escala OO",
+      "Diorama de estação",
+      "Coleção de ferreomodelismo"
+    ],
+    "tags": ["maquete", "ferroviária", "escala oo", "decoração"],
+    "faq": [
+      {
+        "question": "Qual é a escala?",
+        "answer": "OO, usada em ferreomodelismo."
+      },
+      {
+        "question": "A escada fica dentro ou fora?",
+        "answer": "Do lado de fora."
+      }
+    ]
   },
   {
     "id": "fachadas-urbanas",
@@ -537,7 +1489,24 @@
     "imageMedium": "/assets/images/products/fachadas-urbanas-400.webp",
     "imageSmall": "/assets/images/products/fachadas-urbanas-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Duas maquetes de prédios urbanos sobre fundo branco"
+    "alt": "Duas maquetes de prédios urbanos sobre fundo branco",
+    "details": "São dois prédios com janelas e fachadas recortadas. Lado a lado, já formam um pedaço de rua.",
+    "uses": [
+      "Rua de maquete",
+      "Fundo para miniaturas",
+      "Trabalho de urbanismo"
+    ],
+    "tags": ["maquetes", "prédios", "fachadas", "arquitetura"],
+    "faq": [
+      {
+        "question": "Quantos prédios vêm?",
+        "answer": "São dois prédios."
+      },
+      {
+        "question": "As janelas são recortadas?",
+        "answer": "Sim, as janelas e as fachadas."
+      }
+    ]
   },
   {
     "id": "porta-canetas-vazado",
@@ -549,7 +1518,33 @@
     "imageMedium": "/assets/images/products/porta-canetas-vazado-400.webp",
     "imageSmall": "/assets/images/products/porta-canetas-vazado-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Dois porta-canetas brancos em malha cruzada com lápis, sobre fundo preto"
+    "alt": "Dois porta-canetas brancos em malha cruzada com lápis, sobre fundo preto",
+    "details": "A malha cruzada deixa ver o que tem dentro, então a tesoura não some no fundo. Também guarda pincéis e escovas.",
+    "uses": [
+      "Canetas na mesa de trabalho",
+      "Pincéis de pintura",
+      "Escovas e pincéis de maquiagem"
+    ],
+    "tags": [
+      "porta-canetas",
+      "organização",
+      "mesa",
+      "pincéis",
+      "escovas",
+      "malha cruzada",
+      "organizar",
+      "escritório"
+    ],
+    "faq": [
+      {
+        "question": "Serve para outra coisa além de caneta?",
+        "answer": "Sim, para pincéis e escovas."
+      },
+      {
+        "question": "Ele é fechado?",
+        "answer": "Não, as laterais são em malha cruzada."
+      }
+    ]
   },
   {
     "id": "cofrinho-porquinho",
@@ -561,7 +1556,24 @@
     "imageMedium": "/assets/images/products/cofrinho-porquinho-400.webp",
     "imageSmall": "/assets/images/products/cofrinho-porquinho-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Cofrinho branco em forma de porquinho sobre base de corte quadriculada"
+    "alt": "Cofrinho branco em forma de porquinho sobre base de corte quadriculada",
+    "details": "É o porquinho de sempre, com a fenda nas costas. Bom para dar destino às moedas que sobram no bolso.",
+    "uses": [
+      "Primeira mesada",
+      "Moedas da viagem",
+      "Presente de aniversário infantil"
+    ],
+    "tags": ["cofrinho", "porquinho", "organização", "guarda-moedas"],
+    "faq": [
+      {
+        "question": "Por onde entram as moedas?",
+        "answer": "Pela fenda nas costas."
+      },
+      {
+        "question": "O que dá para guardar nele?",
+        "answer": "Moedas. A fenda nas costas é feita para elas."
+      }
+    ]
   },
   {
     "id": "puxador-engrenagem",
@@ -573,7 +1585,32 @@
     "imageMedium": "/assets/images/products/puxador-engrenagem-400.webp",
     "imageSmall": "/assets/images/products/puxador-engrenagem-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Puxador branco em forma de engrenagem sobre base de corte quadriculada"
+    "alt": "Puxador branco em forma de engrenagem sobre base de corte quadriculada",
+    "details": "Troca o puxador sem graça da gaveta por uma engrenagem, de dentes à mostra.",
+    "uses": [
+      "Gaveta da oficina",
+      "Armário de quarto geek",
+      "Botão de ajuste de bancada"
+    ],
+    "tags": [
+      "puxador",
+      "engrenagem",
+      "organização",
+      "decoração",
+      "gaveta",
+      "armário",
+      "botão"
+    ],
+    "faq": [
+      {
+        "question": "Quantos vêm?",
+        "answer": "O anúncio é de um puxador. Para mais, aumente a quantidade no carrinho."
+      },
+      {
+        "question": "Onde ele pode ser usado?",
+        "answer": "Em gaveta, porta de armário ou botão de ajuste."
+      }
+    ]
   },
   {
     "id": "caixa-presente",
@@ -585,6 +1622,23 @@
     "imageMedium": "/assets/images/products/caixa-presente-400.webp",
     "imageSmall": "/assets/images/products/caixa-presente-320.webp",
     "fallbackImage": "/assets/images/produto-fallback.svg",
-    "alt": "Caixa vermelha em forma de pacote de presente com laço, sobre fundo branco"
+    "alt": "Caixa vermelha em forma de pacote de presente com laço, sobre fundo branco",
+    "details": "Já parece embrulhada, com laço e tudo. Depois do presente, continua útil para guardar miudezas.",
+    "uses": [
+      "Embalar um presente pequeno",
+      "Guardar brincos e anéis",
+      "Bombons na mesa da festa"
+    ],
+    "tags": ["caixa", "presente", "organização", "decoração"],
+    "faq": [
+      {
+        "question": "Precisa embrulhar?",
+        "answer": "Não. Ela já imita um pacote de presente, com laço."
+      },
+      {
+        "question": "O que cabe nela?",
+        "answer": "Mimos e miudezas. É uma caixinha pequena."
+      }
+    ]
   }
 ]

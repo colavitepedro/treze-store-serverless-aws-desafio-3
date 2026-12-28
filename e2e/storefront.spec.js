@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { porCategoria, primeiraSugerida, total } from "./catalogo.js";
+import { porCategoria, primeiraSugerida, produtos, total } from "./catalogo.js";
 
 for (const width of [390, 1440]) {
   test(`busca pelo teclado, recupera filtros incompatíveis e carrega a imagem em ${width}px`, async ({
@@ -58,7 +58,7 @@ test("menu mobile fecha com Escape e ao acessar a coleção sem encobrir o títu
   const navigation = page.getByRole("navigation", {
     name: "Navegação principal",
   });
-  const collection = navigation.getByRole("link", { name: "Coleção" });
+  const collection = navigation.getByRole("link", { name: "Peças" });
   await menu.press("Enter");
   await expect(menu).toHaveAttribute("aria-expanded", "true");
   await collection.focus();
@@ -70,7 +70,7 @@ test("menu mobile fecha com Escape e ao acessar a coleção sem encobrir o títu
   await expect(page).toHaveURL(/#colecao$/);
   await expect(navigation).toBeHidden();
   const title = page.getByRole("heading", {
-    name: "Escolha seu próximo objeto",
+    name: "Todas as peças",
   });
   await expect(title).toBeInViewport();
   await expect
@@ -112,4 +112,71 @@ test("imagem responsiva indisponível é substituída na vitrine e no produto", 
       .toBe("/assets/images/produto-fallback.svg");
     await expect(image).not.toHaveAttribute("srcset", /.+/);
   }
+});
+
+test("resultado da busca que chega depois não tira o foco do teclado", async ({
+  page,
+}) => {
+  let release;
+  const waiting = new Promise((resolve) => (release = resolve));
+  await page.route("**/api/search*", async (route) => {
+    await waiting;
+    await route.fulfill({
+      json: {
+        data: {
+          mode: "semantica",
+          products: produtos.filter((p) => p.id === "arandela-geodesica"),
+        },
+      },
+    });
+  });
+  await page.goto("/");
+  const cards = page.locator("[data-product-grid] .product-card");
+  await expect(cards).toHaveCount(total);
+  const search = page.getByRole("searchbox", { name: "Buscar" });
+  const requested = page.waitForRequest("**/api/search*");
+  await search.fill("xyzabc");
+  await expect(cards).toHaveCount(0);
+  await page
+    .locator("[data-catalog-suggestions]")
+    .getByRole("button")
+    .first()
+    .focus();
+  await requested;
+  release();
+  await expect(cards).toHaveCount(1);
+  await expect(search).toBeFocused();
+});
+
+test("filtro e link de categoria do produto abrem a grade filtrada", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.locator("[data-category]").selectOption("Bichos");
+  const cards = page.locator("[data-product-grid] .product-card");
+  await expect(cards).toHaveCount(porCategoria("Bichos"));
+  await expect(page.locator("[data-category]")).toHaveValue("Bichos");
+  await expect(page.locator("#collection-title")).toHaveText("Bichos");
+  await cards.first().getByRole("link").click();
+  await expect(page.locator("[data-related] .product-card")).toHaveCount(4);
+  await page.locator(".product-detail__category").click();
+  await expect(cards).toHaveCount(porCategoria("Bichos"));
+});
+
+test("foto indisponível em outras peças da categoria é substituída", async ({
+  page,
+}) => {
+  await page.route("**/assets/images/products/vaso-gota-*.webp", (route) =>
+    route.fulfill({ status: 404 }),
+  );
+  await page.goto("/produto-vasos-esculturais.html");
+  const image = page
+    .locator("[data-related] .product-card")
+    .filter({ hasText: "Vaso Gota" })
+    .getByRole("img");
+  await image.scrollIntoViewIfNeeded();
+  await expect(image).toHaveAttribute(
+    "src",
+    "/assets/images/produto-fallback.svg",
+  );
 });

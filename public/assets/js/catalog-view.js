@@ -1,5 +1,5 @@
 export const SORT_OPTIONS = [
-  { value: "relevance", label: "Ordem do catálogo" },
+  { value: "relevance", label: "Padrão" },
   { value: "price-asc", label: "Menor preço" },
   { value: "price-desc", label: "Maior preço" },
   { value: "name", label: "Nome (A–Z)" },
@@ -45,3 +45,19 @@ export function sortProducts(products, sort) {
   if (sort === "name") return list.sort(byName);
   return list;
 }
+
+export function mergeSearchResults(textMatches, semanticIds, products) {
+  const byId = new Map(products.map((product) => [product.id, product]));
+  const merged = [...textMatches];
+  for (const id of semanticIds) {
+    const product = byId.get(id);
+    if (product && !merged.includes(product)) merged.push(product);
+  }
+  return merged;
+}
+
+export const SEMANTIC_MIN_LENGTH = 3;
+export const SEMANTIC_DELAY_MS = 600;
+
+export const searchKey = (text) =>
+  text.normalize("NFC").toLowerCase().replace(/\s+/g, " ").trim();

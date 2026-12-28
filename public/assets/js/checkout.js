@@ -1,8 +1,8 @@
 import { apiRequest } from "./api.js";
-import { orderStatusLabel } from "./order-status.js";
+import { orderNumber, orderStatusLabel } from "./order-status.js";
 import { escapeHtml } from "./sanitize.js";
 import { initializeCart, refreshCart } from "./cart.js";
-import { formatCurrency } from "./site.js";
+import { formatCurrency } from "./format.js";
 
 const content = document.querySelector("[data-checkout-content]");
 const form = document.querySelector("[data-checkout-form]");
@@ -25,8 +25,8 @@ const reviewNoteRow = document.querySelector("[data-review-note-row]");
 const reviewTotal = document.querySelector("[data-review-total]");
 const reviewBack = document.querySelector("[data-review-back]");
 const formFields = [...form.querySelectorAll("input, textarea")];
-const REVIEW_LABEL = 'Confirmar pedido <span aria-hidden="true">↗</span>';
-const EDIT_LABEL = 'Continuar para revisão <span aria-hidden="true">↗</span>';
+const REVIEW_LABEL = "Confirmar pedido";
+const EDIT_LABEL = "Continuar para revisão";
 const ATTEMPT_KEY = "treze-order-attempt";
 let submitting = false;
 let confirmed = false;
@@ -220,7 +220,7 @@ async function createOrder(event) {
     confirmed = true;
     rememberOrder(order.id);
     clearAttempt();
-    orderId.textContent = `#${order.id.slice(0, 8).toUpperCase()}`;
+    orderId.textContent = orderNumber(order.id);
     orderLink.href = `/pedido.html?id=${encodeURIComponent(order.id)}`;
     content.hidden = true;
     success.hidden = false;

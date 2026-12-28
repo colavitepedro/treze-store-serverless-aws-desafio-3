@@ -9,14 +9,18 @@ const catalog = JSON.parse(
 );
 const files = await expectedFiles();
 
-function jsonLdOf(html) {
-  const blocks = [
+function jsonLdBlocks(html) {
+  return [
     ...html.matchAll(
       /<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g,
     ),
-  ];
-  assert.equal(blocks.length, 1);
-  return JSON.parse(blocks[0][1]);
+  ].map((block) => JSON.parse(block[1]));
+}
+
+function jsonLdOf(html) {
+  const products = jsonLdBlocks(html).filter((d) => d["@type"] === "Product");
+  assert.equal(products.length, 1);
+  return products[0];
 }
 
 test("páginas de produto e sitemap estão em dia com o catálogo (rode npm run build:pages)", async () => {
@@ -70,8 +74,51 @@ test("JSON-LD da página bate com o catálogo: Product + Offer completos e só a
       data.additionalProperty.map((p) => p.name),
       ["Fabricação", "Produção", "Prazo de produção"],
     );
-    assert.equal(data.aggregateRating, undefined); // sem avaliações reais, sem nota
+    assert.equal(data.aggregateRating, undefined);
   }
+});
+
+test("cada página tem trilha de navegação e só tem FAQ quando o produto tem perguntas", () => {
+  for (const product of catalog) {
+    const blocks = jsonLdBlocks(files.get(`produto-${product.id}.html`));
+    const trail = blocks.find((d) => d["@type"] === "BreadcrumbList");
+    assert.deepEqual(
+      trail.itemListElement.map((item) => item.name),
+      ["Início", product.category, product.name],
+    );
+    const faq = blocks.find((d) => d["@type"] === "FAQPage");
+    assert.equal(Boolean(faq), Boolean(product.faq?.length));
+  }
+});
+
+test("FAQ do JSON-LD repete as perguntas do produto enriquecido", async () => {
+  const { productPageHtml } =
+    await import("../scripts/build-product-pages.mjs");
+  const template = await readFile(new URL("produto.html", publicDir), "utf8");
+  const product = {
+    ...catalog[0],
+    details: "Texto longo de teste.",
+    uses: ["mesa de centro"],
+    faq: [{ question: "Vem montado?", answer: "Sim, é uma peça só." }],
+  };
+  const html = productPageHtml(template, product, catalog);
+  const faq = jsonLdBlocks(html).find((d) => d["@type"] === "FAQPage");
+  assert.equal(faq.mainEntity[0].name, "Vem montado?");
+  assert.equal(faq.mainEntity[0].acceptedAnswer.text, "Sim, é uma peça só.");
+  assert.ok(html.includes("Perguntas frequentes"));
+  assert.ok(html.includes("mesa de centro"));
+});
+
+test("llms.txt lista todos os produtos com link e preço", () => {
+  const short = files.get("llms.txt");
+  const full = files.get("llms-full.txt");
+  assert.ok(short.startsWith("# Trezê\n\n> "));
+  for (const product of catalog) {
+    const link = `](${SITE_ORIGIN}/produto-${product.id}.html)`;
+    assert.ok(short.includes(link), product.id);
+    assert.ok(full.includes(link), product.id);
+  }
+  assert.ok(short.includes("/llms-full.txt"));
 });
 
 test("sitemap lista a loja e todas as páginas de produto, com URL absoluta", () => {
@@ -176,4 +223,40 @@ test("as páginas fixas da loja têm prévia com o nome Trezê e imagem que exis
       nome,
     );
   }
+});
+
+test("página do produto sugere outras peças da mesma categoria", () => {
+  for (const product of catalog) {
+    const html = files.get(`produto-${product.id}.html`);
+    const related = html.slice(html.indexOf('class="related"'));
+    const others = catalog.filter(
+      (item) => item.category === product.category && item.id !== product.id,
+    );
+    const shown = others.filter((item) =>
+      related.includes(`href="/produto-${item.id}.html"`),
+    );
+    assert.equal(shown.length, Math.min(4, others.length), product.id);
+    assert.ok(!related.includes(`href="/produto-${product.id}.html"`));
+  }
+});
+
+test("início só mostra foto de produto dentro do catálogo", async () => {
+  const home = await readFile(new URL("index.html", publicDir), "utf8");
+  const body = home.slice(home.indexOf("<body"));
+  assert.ok(!body.includes("/assets/images/products/"));
+});
+
+test("o gerador para se o modelo perder a seção de outras peças", async () => {
+  const { productPageHtml } =
+    await import("../scripts/build-product-pages.mjs");
+  const template = await readFile(new URL("produto.html", publicDir), "utf8");
+  assert.throws(
+    () =>
+      productPageHtml(
+        template.replace('class="related"', 'class="outra"'),
+        catalog[0],
+        catalog,
+      ),
+    /falta id="related-title"/,
+  );
 });

@@ -82,3 +82,29 @@ test("descreve os filtros ativos para os chips da vitrine", () => {
   );
   assert.deepEqual(activeFilters({}), []);
 });
+
+test("o que bateu pelo texto vem primeiro e a busca semântica completa", async () => {
+  const { mergeSearchResults, searchKey } =
+    await import("../public/assets/js/catalog-view.js");
+  const porTexto = [catalogo[0], catalogo[3]];
+  const juntos = mergeSearchResults(porTexto, ["c", "x", "b", "c"], catalogo);
+  assert.deepEqual(
+    juntos.map((p) => p.id),
+    ["b", "d", "c"],
+  );
+  assert.equal(searchKey("  Presente  para MÃE "), "presente para mãe");
+});
+
+test("busca por frase acha pela palavra que importa", async () => {
+  const { filterCatalog } = await import("../public/assets/js/catalog.js");
+  const { readFile } = await import("node:fs/promises");
+  const products = JSON.parse(
+    await readFile(new URL("../public/products.json", import.meta.url), "utf8"),
+  );
+  const ids = (search) => filterCatalog(products, { search }).map((p) => p.id);
+  assert.ok(ids("presente para quem gosta de plantas").includes("vaso-gota"));
+  assert.ok(ids("decoração de natal").includes("papai-noel"));
+  assert.ok(ids("luminária").includes("arandela-geodesica"));
+  assert.deepEqual(ids("algo para quem gosta"), []);
+  assert.deepEqual(ids("pizza"), []);
+});

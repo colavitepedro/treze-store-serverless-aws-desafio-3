@@ -2,17 +2,21 @@ import { attachImageFallback, fetchCatalog } from "./catalog.js";
 import { addToCart } from "./cart.js";
 import { setupReviews } from "./reviews.js";
 import { applyProductJsonLd } from "./product-jsonld.js";
-import { productDetailHtml } from "./product-view.js";
+import {
+  productDetailHtml,
+  relatedHtml,
+  relatedProducts,
+} from "./product-view.js";
 
 const content = document.querySelector("[data-product-content]");
 const status = document.querySelector("[data-product-status]");
 const params = new URLSearchParams(window.location.search);
-// página estática (/produto-<id>.html) traz o id no body; a antiga usa ?id=
+
 const productId = params.get("id") ?? document.body.dataset.productId;
 
 function renderProduct(product) {
   document.title = `${product.name} | Trezê`;
-  // a página estática já vem com o produto no HTML: só liga o botão
+
   if (content.dataset.prerendered !== product.id)
     content.innerHTML = productDetailHtml(product);
 
@@ -28,7 +32,10 @@ function renderProduct(product) {
 
       try {
         await addToCart(product);
-        button.textContent = "Adicionado ao carrinho ✓";
+        button.textContent = "Adicionado ao carrinho";
+        const next = content.querySelector(".product-detail__continue");
+        next.textContent = "Ver carrinho";
+        next.href = "/carrinho.html";
       } catch (error) {
         button.disabled = false;
         button.textContent = "Tentar novamente";
@@ -38,6 +45,16 @@ function renderProduct(product) {
     });
 }
 
+function renderRelated(product, products) {
+  const section = document.querySelector("[data-related]");
+  if (section.hidden) section.innerHTML = relatedHtml(product, products);
+  section.hidden = !section.innerHTML.trim();
+  const images = section.querySelectorAll("img");
+  relatedProducts(product, products).forEach((item, index) =>
+    attachImageFallback(images[index], item.fallbackImage),
+  );
+}
+
 async function init() {
   try {
     const products = await fetchCatalog();
@@ -45,6 +62,7 @@ async function init() {
 
     if (!product) throw new Error("Peça não encontrada.");
     renderProduct(product);
+    renderRelated(product, products);
     applyProductJsonLd(document, product, window.location.origin);
     status.hidden = true;
     setupReviews(product.id, params.get("pedido"));
