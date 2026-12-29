@@ -7,7 +7,6 @@ npm-debug.log*
 Thumbs.db
 coverage/
 /images/
-video/
 .vscode/
 .idea/
 *.log

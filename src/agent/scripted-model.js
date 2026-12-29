@@ -11,7 +11,7 @@ export class ScriptedModel extends Model {
   updateConfig() {}
 
   getConfig() {
-    return { modelId: "roteiro" };
+    return { modelId: "simulado" };
   }
 
   async *stream(messages, options) {

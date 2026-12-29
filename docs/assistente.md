@@ -55,7 +55,7 @@ No catálogo publicado, as palavras-chave são as do modelo, com "luminária" so
 - `src/ai/cheaper.js`: a sugestão de peças mais baratas que as já citadas.
 - `src/ai/conversations.js`: leitura e gravação da conversa no DynamoDB.
 - `src/ai/sync-knowledge.js`: a Lambda do recurso `Sync`.
-- `src/agent/demo-assistant.js`: o mesmo agente com um modelo de roteiro, para o modo local.
+- `src/agent/demo-assistant.js`: o mesmo agente com um modelo simulado, para o modo local.
 - `infra/lib/shopping-agent.ts`: o runtime do AgentCore e as permissões do agente.
 - `infra/lib/store-assistant.ts`: bucket de documentos, índice de vetores, base, fonte de dados, guardrail e as permissões de Bedrock.
 
@@ -85,7 +85,7 @@ npm run deploy -- -c assistant=false
 
 A loja fica com a busca por texto, e o botão **Comprar pelo chat** some das páginas. Botões e rotas continuam no código, mas a API responde que o chat só funciona com a loja publicada na AWS. Para voltar, faça o deploy sem a opção.
 
-O modo local (`npm run dev:aws`) também não tem Bedrock; ele usa a busca por texto. Para usar o chat sem AWS, rode `npm run demo`: o agente roda com um modelo de roteiro e deixa claro no texto que é demonstração.
+O modo local (`npm run dev:aws`) também não tem Bedrock; ele usa a busca por texto. Para usar o chat sem AWS, rode `npm run demo`: o agente roda com um modelo simulado e deixa claro no texto que é demonstração.
 
 ## Custos
 
