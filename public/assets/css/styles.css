@@ -1689,7 +1689,7 @@ code {
   display: grid;
   grid-template-rows: auto 1fr auto auto;
   width: min(380px, calc(100vw - 24px));
-  height: min(560px, calc(100dvh - 40px));
+  height: min(640px, calc(100dvh - 40px));
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--paper);
@@ -1773,8 +1773,27 @@ code {
   padding: 0;
   list-style: none;
 }
+.chat__products li {
+  display: flex;
+  gap: 6px;
+}
+.chat__products button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  background: var(--ink);
+  color: white;
+  font: 500 13px var(--sans);
+  cursor: pointer;
+}
+.chat__products button:hover {
+  background: var(--orange-dark);
+}
 .chat__products a {
   display: flex;
+  flex: 1;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding: 8px 12px;

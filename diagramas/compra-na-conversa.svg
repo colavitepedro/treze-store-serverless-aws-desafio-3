@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 1130" role="img" aria-labelledby="pt pd">
+<title id="pt">A compra na conversa</title>
+<desc id="pd">Seis passos numerados. 1. O cliente escreve ou toca em um botão. A tela envia a mensagem, o id da conversa e o id do carrinho. 2. A Lambda Commerce confere a sessão. O dono do carrinho vem do cookie, nunca do texto. Só depois disso ela chama o agente. 3. O agente responde no AgentCore Runtime. Guardrail na entrada e na saída, e busca na base de conhecimento. O Strands liga o Nova 2 Lite às seis ferramentas. 4. As ferramentas usam as regras da loja. O modelo informa a peça e a quantidade. O preço e o total saem do código, e o carrinho é o mesmo do site. 5. A conversa pausa no resumo. fechar_pedido para o agente e guarda a pausa por 24 horas. A tela mostra peças, total e o formulário de contato. 6. O botão Confirmar pedido registra a compra. O carrinho é conferido de novo. Se mudou, aparece outro resumo. Se está igual, o pedido é gravado e o cliente recebe o número. Depois da gravação, o pedido segue por eventos, como no Desafio 1.</desc>
+<defs><marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#39556e"/></marker></defs>
+<rect width="980" height="1130" fill="#eef3f8"/>
+<rect width="980" height="128" fill="#142c3d"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="36" y="58" font-size="34" fill="#ffffff" font-weight="700">A compra na conversa</text>
+<text x="38" y="96" font-size="18" fill="#cce1e8">Desafio 3 · da primeira mensagem ao número do pedido</text>
+<g id="n-passo-1"><rect x="36" y="160" width="908" height="112" rx="12" fill="#ffffff" stroke="#00636e" stroke-width="1.8"/>
+<circle cx="74" cy="192" r="18" fill="#00636e"/><text x="74" y="198" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<text x="108" y="199" font-size="22" fill="#00636e" font-weight="700">O cliente escreve ou toca em um botão</text>
+<text x="108" y="228" font-size="18" fill="#33414a">A tela envia a mensagem, o id da conversa e o id do carrinho.</text>
+</g>
+<polyline points="490,272 490,308" fill="none" stroke="#39556e" stroke-width="2.4" marker-end="url(#next)"/>
+<g id="n-passo-2"><rect x="36" y="308" width="908" height="112" rx="12" fill="#ffffff" stroke="#00636e" stroke-width="1.8"/>
+<circle cx="74" cy="340" r="18" fill="#00636e"/><text x="74" y="346" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">2</text>
+<text x="108" y="347" font-size="22" fill="#00636e" font-weight="700">A Lambda Commerce confere a sessão</text>
+<text x="108" y="376" font-size="18" fill="#33414a">O dono do carrinho vem do cookie, nunca do texto.</text>
+<text x="108" y="401" font-size="18" fill="#33414a">Só depois disso ela chama o agente.</text>
+</g>
+<polyline points="490,420 490,456" fill="none" stroke="#39556e" stroke-width="2.4" marker-end="url(#next)"/>
+<g id="n-passo-3"><rect x="36" y="456" width="908" height="112" rx="12" fill="#ffffff" stroke="#5146a1" stroke-width="1.8"/>
+<circle cx="74" cy="488" r="18" fill="#5146a1"/><text x="74" y="494" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">3</text>
+<text x="108" y="495" font-size="22" fill="#5146a1" font-weight="700">O agente responde no AgentCore Runtime</text>
+<text x="108" y="524" font-size="18" fill="#33414a">Guardrail na entrada e na saída, e busca na base de conhecimento.</text>
+<text x="108" y="549" font-size="18" fill="#33414a">O Strands liga o Nova 2 Lite às seis ferramentas.</text>
+</g>
+<polyline points="490,568 490,604" fill="none" stroke="#39556e" stroke-width="2.4" marker-end="url(#next)"/>
+<g id="n-passo-4"><rect x="36" y="604" width="908" height="112" rx="12" fill="#ffffff" stroke="#5146a1" stroke-width="1.8"/>
+<circle cx="74" cy="636" r="18" fill="#5146a1"/><text x="74" y="642" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">4</text>
+<text x="108" y="643" font-size="22" fill="#5146a1" font-weight="700">As ferramentas usam as regras da loja</text>
+<text x="108" y="672" font-size="18" fill="#33414a">O modelo informa a peça e a quantidade.</text>
+<text x="108" y="697" font-size="18" fill="#33414a">O preço e o total saem do código, e o carrinho é o mesmo do site.</text>
+</g>
+<polyline points="490,716 490,752" fill="none" stroke="#39556e" stroke-width="2.4" marker-end="url(#next)"/>
+<g id="n-passo-5"><rect x="36" y="752" width="908" height="112" rx="12" fill="#ffffff" stroke="#94400a" stroke-width="1.8"/>
+<circle cx="74" cy="784" r="18" fill="#94400a"/><text x="74" y="790" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">5</text>
+<text x="108" y="791" font-size="22" fill="#94400a" font-weight="700">A conversa pausa no resumo</text>
+<text x="108" y="820" font-size="18" fill="#33414a">fechar_pedido para o agente e guarda a pausa por 24 horas.</text>
+<text x="108" y="845" font-size="18" fill="#33414a">A tela mostra peças, total e o formulário de contato.</text>
+</g>
+<polyline points="490,864 490,900" fill="none" stroke="#39556e" stroke-width="2.4" marker-end="url(#next)"/>
+<g id="n-passo-6"><rect x="36" y="900" width="908" height="112" rx="12" fill="#ffffff" stroke="#00636e" stroke-width="1.8"/>
+<circle cx="74" cy="932" r="18" fill="#00636e"/><text x="74" y="938" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle">6</text>
+<text x="108" y="939" font-size="22" fill="#00636e" font-weight="700">O botão Confirmar pedido registra a compra</text>
+<text x="108" y="968" font-size="18" fill="#33414a">O carrinho é conferido de novo. Se mudou, aparece outro resumo.</text>
+<text x="108" y="993" font-size="18" fill="#33414a">Se está igual, o pedido é gravado e o cliente recebe o número.</text>
+</g>
+<text x="36" y="1072" font-size="17" fill="#39556e">Depois da gravação, o pedido segue por DynamoDB Streams, EventBridge e SQS, como no Desafio 1.</text>
+<text x="36" y="1098" font-size="17" fill="#39556e">Clicar de novo ou confirmar depois de uma queda devolve o mesmo pedido.</text>
+</g></svg>
