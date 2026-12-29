@@ -28,7 +28,7 @@
 <text x="452" y="218" font-size="13" fill="#39556e" font-weight="400" text-anchor="start">falha ou desligado</text>
 <text x="772" y="232" font-size="13" fill="#00636e" font-weight="400" text-anchor="start">chat</text>
 <text x="868" y="140" font-size="13" fill="#00636e" font-weight="400" text-anchor="start">busca</text>
-<text x="1364" y="430" font-size="13" fill="#39556e" font-weight="400" text-anchor="middle" transform="rotate(-90 1364 430)">ingestão</text>
+<text x="1341" y="430" font-size="13" fill="#39556e" font-weight="400" text-anchor="middle" transform="rotate(-90 1341 430)">ingestão</text>
 <g id="n-browser"><rect x="46" y="106" width="212" height="86" rx="9" fill="#ffffff" stroke="#00636e" stroke-width="1.6"/>
 <text x="57" y="132" font-size="16.5" fill="#00636e" font-weight="700" text-anchor="start">Navegador</text>
 <text x="57" y="154" font-size="15" fill="#243441" font-weight="400" text-anchor="start">busca semântica</text>
@@ -59,8 +59,8 @@
 </g>
 <g id="n-guard"><rect x="910" y="262" width="200" height="86" rx="9" fill="#ffffff" stroke="#5146a1" stroke-width="1.6"/>
 <text x="921" y="288" font-size="16.5" fill="#5146a1" font-weight="700" text-anchor="start">Guardrail</text>
-<text x="921" y="310" font-size="15" fill="#243441" font-weight="400" text-anchor="start">conteúdo · assunto · CPF</text>
-<text x="921" y="330" font-size="15" fill="#243441" font-weight="400" text-anchor="start">bloqueia e mascara</text>
+<text x="921" y="310" font-size="15" fill="#243441" font-weight="400" text-anchor="start">conteúdo e assunto</text>
+<text x="921" y="330" font-size="15" fill="#243441" font-weight="400" text-anchor="start">mascara dado pessoal</text>
 </g>
 <g id="n-model"><rect x="1140" y="262" width="190" height="86" rx="9" fill="#ffffff" stroke="#5146a1" stroke-width="1.6"/>
 <text x="1151" y="288" font-size="16.5" fill="#5146a1" font-weight="700" text-anchor="start">Nova 2 Lite</text>

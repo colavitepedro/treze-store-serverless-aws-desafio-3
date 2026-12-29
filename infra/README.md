@@ -14,6 +14,7 @@ O `npm --prefix infra test` compila o TypeScript e confere o template gerado, se
 
 - `bin/treze.ts`: lê conta, região e as opções de contexto (`assistant`, `alertEmail`, `budgetUsd`) e cria a stack.
 - `lib/treze-stack.ts`: CloudFront, S3, API Gateway, Lambdas, DynamoDB, eventos, alarmes e orçamento.
+- `lib/shopping-agent.ts`: runtime do agente no AgentCore e as permissões dele.
 - `lib/store-assistant.ts`: base de conhecimento, S3 Vectors, guardrail e permissões do Bedrock.
 - `lib/static-not-found.ts`: CloudFront Function que devolve a página 404 para arquivo que não existe.
 - `lib/stream-failure-destination.ts`: bucket que guarda o que o Stream de pedidos não conseguiu processar.
@@ -23,6 +24,7 @@ O `npm --prefix infra test` compila o TypeScript e confere o template gerado, se
 
 - O site fica num bucket privado e só o CloudFront lê, pela OAC. `/api` e `/api/*` passam sem cache para a HTTP API.
 - Cada Lambda tem seu papel no IAM, com acesso só às tabelas e ações que usa.
+- O agente tem papel próprio: lê o catálogo, lê e grava carrinhos, pedidos e conversas, e não apaga nada. Só a Lambda Commerce recebe permissão para chamá-lo.
 - O pedido sai da tabela pelo Stream, vai ao EventBridge e chega à fila de processamento. Falha de entrega e falha de processamento caem em filas diferentes, cada uma com alarme.
 - As tabelas têm recuperação point-in-time de 35 dias e cobrança sob demanda.
 - Sem Bedrock na conta, `-c assistant=false` sobe a loja sem nenhum recurso de IA.

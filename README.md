@@ -1,6 +1,8 @@
 # Trezê Store
 
-Vitrine de peças impressas em 3D, feita para o Desafio 1 do bootcamp; o Desafio 2 trouxe o catálogo enriquecido, a busca semântica e o chatbot com RAG no Amazon Bedrock. O Desafio 3 junta tudo em um agente de compras: o cliente escolhe, monta o carrinho e fecha o pedido na conversa. Dá para buscar produtos, montar um carrinho e acompanhar um pedido de demonstração. A loja não cobra, calcula frete nem reserva estoque.
+Loja de peças impressas em 3D com um agente de compras: o cliente escolhe a peça, monta o carrinho e fecha o pedido na conversa. Este repositório é a entrega do Desafio 3 do bootcamp. Ele parte da loja serverless do Desafio 1 e da busca semântica e do chat com RAG do Desafio 2.
+
+É uma loja de demonstração: registra o pedido e mostra o andamento, mas não cobra, não calcula frete nem reserva estoque.
 
 A versão com o agente ainda não foi publicada. A [loja no ar](https://d348vo2cthi5m5.cloudfront.net/) é a do Desafio 2 e fica em outra stack.
 
@@ -188,7 +190,7 @@ Os filtros de conteúdo e de assunto usam a camada Standard, porque a Classic n�
 
 ### Teste das respostas
 
-Com a loja publicada, `node scripts/avaliar-chat.mjs https://SEU-DOMINIO` faz perguntas de cliente ao chat e compara as respostas com o catálogo: faixa de preço, soma, contagem, sugestão, material, pagamento, frete, troca, conversa com continuação, assunto proibido e tentativa de burlar as regras.
+Com a loja publicada, `node scripts/avaliar-chat.mjs https://SEU-DOMINIO` conversa com o agente como um cliente e confere as respostas. Uma das conversas monta o carrinho, muda quantidades e abre o resumo, sem registrar pedido. As outras comparam as respostas com o catálogo e as regras da loja: faixa de preço, soma, contagem, sugestão, material, pagamento, frete, troca, conversa com continuação, assunto proibido e tentativa de burlar as regras.
 
 O caminho completo da pergunta, os limites do chat e como desligar o Bedrock estão em [docs/assistente.md](docs/assistente.md).
 
@@ -274,7 +276,7 @@ npm --prefix infra test
 npm run test:e2e
 ```
 
-O Playwright usa o Google Chrome instalado. Em Linux, pode usar `npx playwright install chromium` e `PW_CHANNEL=chromium npm run test:e2e`. Para usar o Edge, rode `$env:PW_CHANNEL = 'msedge'` no PowerShell ou `export PW_CHANNEL=msedge` no Bash antes de `npm run test:e2e`. A suíte de aplicação cobre regras, contratos HTTP, JSON-LD, páginas de produto, `sitemap.xml` e `robots.txt`; a de infraestrutura lê o template e o pacote do site; a do navegador percorre checkout, histórico, avaliações e a compra pelo chat no modo de demonstração.
+O Playwright usa o Google Chrome instalado. Em Linux, pode usar `npx playwright install chromium` e `PW_CHANNEL=chromium npm run test:e2e`. Para usar o Edge, rode `$env:PW_CHANNEL = 'msedge'` no PowerShell ou `export PW_CHANNEL=msedge` no Bash antes de `npm run test:e2e`. A suíte de aplicação cobre regras, contratos HTTP, JSON-LD, páginas de produto, `sitemap.xml` e `robots.txt`; a de infraestrutura lê o template e o pacote do site; a do navegador percorre checkout, histórico, avaliações e a compra pelo chat no modo de demonstração. As três rodam no GitHub Actions a cada pull request e a cada mudança na `main`.
 
 ## Implantação e custos
 
@@ -299,6 +301,8 @@ A stack fica em `us-east-1`, a mesma da loja já publicada. Para outra região, 
 npm run endereco -- https://SEU-DOMINIO
 npm run deploy
 ```
+
+O primeiro comando altera arquivos do repositório; depois de conferir a loja no ar, faça commit deles.
 
 Os modelos do Bedrock (Nova 2 Lite e Titan Text Embeddings V2) são liberados na primeira chamada, sem pedido de acesso no console.
 

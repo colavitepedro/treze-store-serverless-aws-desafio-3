@@ -7,7 +7,6 @@ test-results/
 playwright-report/
 infra/build/
 infra/.test-assets-*/
-.data/
 
 public/produto-*.html
 public/sitemap.xml
