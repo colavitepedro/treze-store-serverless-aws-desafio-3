@@ -88,8 +88,8 @@ function addChatButton() {
   button.dataset.chatOpen = "";
   button.setAttribute("aria-haspopup", "dialog");
 
-  button.setAttribute("aria-label", "Tirar dúvida");
-  button.innerHTML = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v9H8l-4 3v-3H3z"></path></svg><span>Tirar dúvida</span>`;
+  button.setAttribute("aria-label", "Comprar pelo chat");
+  button.innerHTML = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v9H8l-4 3v-3H3z"></path></svg><span>Comprar pelo chat</span>`;
   const open = async () => {
     button.disabled = true;
     try {

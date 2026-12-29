@@ -1,13 +1,15 @@
-# Busca semântica e atendimento
+# Busca semântica e assistente de compras
 
 A loja tem duas coisas parecidas, mas usadas em momentos diferentes:
 
 - **Busca semântica**, na barra de busca, quando o cliente digita algo que não é o nome de um produto ("presente para quem gosta de planta").
-- **Atendimento**, no botão **Tirar dúvida**, que abre uma conversa no canto da tela. Ele não aparece no carrinho nem no checkout, para não cobrir o botão de finalizar.
+- **Assistente de compras**, no botão **Comprar pelo chat**, que abre uma conversa no canto da tela. O botão não aparece no carrinho nem no checkout, para não cobrir o botão de finalizar.
 
 As duas leem a mesma base de conhecimento: os produtos do catálogo, um documento por produto e um por regra da loja. A base fica no Amazon Bedrock, com os vetores no S3 Vectors.
 
-![Busca e atendimento: navegador, API, Lambda Commerce, agente no AgentCore, base de conhecimento, guardrail, Nova 2 Lite, DynamoDB e a sincronização no deploy](../diagramas/busca-chat.svg)
+![Busca e agente de compras: navegador, API, Lambda Commerce, agente no AgentCore, base de conhecimento, guardrail, Nova 2 Lite, DynamoDB e a sincronização no deploy](../diagramas/busca-chat.svg)
+
+Para ver a compra do começo ao fim, com as proteções e as escolhas, leia [Como o Desafio 3 foi feito](desafio-3.md).
 
 ## O caminho de uma pergunta
 
@@ -53,7 +55,7 @@ No catálogo publicado, as palavras-chave são as do modelo, com "luminária" so
 - `src/ai/cheaper.js`: a sugestão de peças mais baratas que as já citadas.
 - `src/ai/conversations.js`: leitura e gravação da conversa no DynamoDB.
 - `src/ai/sync-knowledge.js`: a Lambda do recurso `Sync`.
-- `src/agent/demo-assistant.js`: o mesmo agente com um modelo de roteiro, para o modo local.
+- `src/agent/demo-assistant.js`: o mesmo agente com um modelo simulado, para o modo local.
 - `infra/lib/shopping-agent.ts`: o runtime do AgentCore e as permissões do agente.
 - `infra/lib/store-assistant.ts`: bucket de documentos, índice de vetores, base, fonte de dados, guardrail e as permissões de Bedrock.
 
@@ -81,9 +83,9 @@ Para subir a loja sem os recursos do Bedrock:
 npm run deploy -- -c assistant=false
 ```
 
-A loja fica com a busca por texto, e o botão de atendimento some das páginas. Botões e rotas continuam no código, mas a API responde que o chat só funciona com a loja publicada na AWS. Para voltar, faça o deploy sem a opção.
+A loja fica com a busca por texto, e o botão **Comprar pelo chat** some das páginas. Botões e rotas continuam no código, mas a API responde que o chat só funciona com a loja publicada na AWS. Para voltar, faça o deploy sem a opção.
 
-O modo local (`npm run dev:aws`) também não tem Bedrock; ele usa a busca por texto. Para mexer na tela do chat sem AWS, use `TREZE_ASSISTANT=demo npm run dev:aws`: o agente roda com um modelo de roteiro e deixa claro no texto que é demonstração.
+O modo local (`npm run dev:aws`) também não tem Bedrock; ele usa a busca por texto. Para usar o chat sem AWS, rode `npm run demo`: o agente roda com um modelo simulado e deixa claro no texto que é demonstração.
 
 ## Custos
 

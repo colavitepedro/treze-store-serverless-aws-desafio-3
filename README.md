@@ -1,6 +1,8 @@
 # Trezê Store
 
-Vitrine de peças impressas em 3D, feita para o Desafio 1 do bootcamp; o Desafio 2 trouxe o catálogo enriquecido, a busca semântica e o chatbot com RAG no Amazon Bedrock. O Desafio 3 junta tudo em um agente de compras: o cliente escolhe, monta o carrinho e fecha o pedido na conversa. Dá para buscar produtos, montar um carrinho e acompanhar um pedido de demonstração. A loja não cobra, calcula frete nem reserva estoque.
+Loja de peças impressas em 3D com um agente de compras: o cliente escolhe a peça, monta o carrinho e fecha o pedido na conversa. Este repositório é a entrega do Desafio 3 do bootcamp. Ele parte da loja serverless do Desafio 1 e da busca semântica e do chat com RAG do Desafio 2.
+
+É uma loja de demonstração: registra o pedido e mostra o andamento, mas não cobra, não calcula frete nem reserva estoque.
 
 A versão com o agente ainda não foi publicada. A [loja no ar](https://d348vo2cthi5m5.cloudfront.net/) é a do Desafio 2 e fica em outra stack.
 
@@ -16,6 +18,33 @@ Um agente de compras com checkout conversacional, com Amazon Bedrock AgentCore e
 | Integração com o Desafio 1 | O agente usa o mesmo carrinho, os mesmos preços e o mesmo registro de pedido da loja.                                | `src/serverless/commerce.js`                          |
 | Integração com o Desafio 2 | Continua com a base de conhecimento, o prompt e o guardrail do chat.                                                 | `src/agent/bedrock.js`, `src/ai/`                     |
 
+![Três telas do chat: peças sugeridas com botão Adicionar, resumo do pedido com formulário de contato e número do pedido registrado](docs/imagens/compra-pelo-chat.png)
+
+As telas são do modo de demonstração, que roda no computador com um modelo simulado.
+
+[Como o Desafio 3 foi feito](docs/desafio-3.md) explica a compra passo a passo, as proteções, as escolhas e o que falta medir. O caminho também está [em um desenho](diagramas/compra-na-conversa.svg).
+
+## Teste em dois minutos
+
+Precisa de Node.js 22.15 ou mais novo. Não precisa de conta na AWS.
+
+```bash
+npm ci
+npm run demo
+```
+
+Abra `http://127.0.0.1:43100` e faça uma compra:
+
+1. Clique em **Comprar pelo chat**.
+2. Escolha **Presente até R$ 60** e toque em **Adicionar** em uma das peças.
+3. Escreva `coloca 2 vaso gota` e depois `muda o vaso gota para 1`.
+4. Toque em **Fechar pedido** e confira o resumo.
+5. Escreva `confirmo`. O pedido ainda não é registrado: só o botão faz isso.
+6. Preencha nome, e-mail e telefone, com dados inventados, e toque em **Confirmar pedido**.
+7. Abra **Ver pedido** para acompanhar.
+
+O agente, o carrinho e o pedido usam o código da loja. Só o modelo é trocado por um simulado, com frases prontas, por isso as respostas começam com `[demonstração]`. Os dados ficam na memória e somem ao encerrar com Ctrl+C.
+
 ## O que o Desafio 2 pede
 
 O Desafio 2 acrescenta IA à loja do Desafio 1, que continua com o mesmo carrinho, checkout e pedidos.
@@ -26,7 +55,7 @@ O Desafio 2 acrescenta IA à loja do Desafio 1, que continua com o mesmo carrinh
 | Catálogo pronto para agentes de IA (GEO)    | Página própria por produto, JSON-LD, `robots.txt`, `sitemap.xml` e `llms.txt`.                                                                                     | [Catálogo preparado para IA](#catálogo-preparado-para-ia-geo) |
 | Relatório do workshop de GEO                | O que foi aplicado na loja e o que ainda falta medir.                                                                                                              | [docs/geo.md](docs/geo.md)                                    |
 | Busca semântica                             | A barra de busca consulta a base de conhecimento do Bedrock e encontra produtos pelo sentido da frase.                                                             | `GET /api/search`, `src/ai/assistant.js`                      |
-| Assistente com RAG em um chat na loja       | O botão **Tirar dúvida** responde com base no catálogo e nas regras da loja.                                                                                       | `POST /api/chat`, `src/ai/assistant.js`                       |
+| Assistente com RAG em um chat na loja       | O chat responde com base no catálogo e nas regras da loja. No Desafio 3, ele virou o agente de compras.                                                            | `POST /api/chat`, `src/ai/assistant.js`                       |
 | Explicação do chatbot, da busca e do prompt | Funcionamento, prompts completos, motivo de cada regra e guardrail.                                                                                                | [Chatbot e busca semântica](#chatbot-e-busca-semântica)       |
 
 Para publicar, siga [Implantação e custos](#implantação-e-custos).
@@ -47,13 +76,13 @@ O visitante pode consultar pedidos por número e e-mail. O histórico e as avali
 
 ## Chatbot e busca semântica
 
-![Busca e atendimento: navegador, API, Lambda Commerce, agente no AgentCore, base de conhecimento, guardrail, Nova 2 Lite, DynamoDB e a sincronização no deploy](diagramas/busca-chat.svg)
+![Busca e agente de compras: navegador, API, Lambda Commerce, agente no AgentCore, base de conhecimento, guardrail, Nova 2 Lite, DynamoDB e a sincronização no deploy](diagramas/busca-chat.svg)
 
 O chatbot e a busca semântica usam a mesma base de conhecimento do Amazon Bedrock. No deploy, uma Lambda transforma o catálogo e as regras da loja em documentos, grava no S3 e pede a ingestão. O Titan Text Embeddings V2 gera os vetores, que ficam no S3 Vectors.
 
 **Busca semântica.** Quem digita "presente para quem gosta de planta" chega aos vasos sem citar o nome de nenhum. A API chama o `Retrieve` da base, que devolve os produtos com sentido mais próximo da frase. O que bate pelas palavras aparece primeiro, depois o que veio da base com nota de relevância suficiente. Busca sem relação com a loja, como "pizza", não devolve nada. Se o Bedrock falhar, a busca por texto continua funcionando.
 
-**Agente de compras.** O botão **Tirar dúvida** abre o chat. A Lambda Commerce identifica o cliente pelo cookie e chama o agente no AgentCore. Cada pergunta passa por cinco etapas:
+**Agente de compras.** O botão **Comprar pelo chat** abre a conversa. A Lambda Commerce identifica o cliente pelo cookie e chama o agente no AgentCore. Cada pergunta passa por cinco etapas:
 
 1. O guardrail confere a pergunta, bloqueia o que não pode e mascara dado pessoal.
 2. O `Retrieve` busca na base os 5 trechos mais próximos da pergunta.
@@ -161,7 +190,7 @@ Os filtros de conteúdo e de assunto usam a camada Standard, porque a Classic n�
 
 ### Teste das respostas
 
-Com a loja publicada, `node scripts/avaliar-chat.mjs https://SEU-DOMINIO` faz perguntas de cliente ao chat e compara as respostas com o catálogo: faixa de preço, soma, contagem, sugestão, material, pagamento, frete, troca, conversa com continuação, assunto proibido e tentativa de burlar as regras.
+Com a loja publicada, `node scripts/avaliar-chat.mjs https://SEU-DOMINIO` conversa com o agente como um cliente e confere as respostas. Uma das conversas monta o carrinho, muda quantidades e abre o resumo, sem registrar pedido. As outras comparam as respostas com o catálogo e as regras da loja: faixa de preço, soma, contagem, sugestão, material, pagamento, frete, troca, conversa com continuação, assunto proibido e tentativa de burlar as regras.
 
 O caminho completo da pergunta, os limites do chat e como desligar o Bedrock estão em [docs/assistente.md](docs/assistente.md).
 
@@ -233,7 +262,7 @@ npm run dev:aws
 
 Abra `http://127.0.0.1:43100`. A prévia usa os mesmos handlers de comércio e eventos, lê arquivos do disco e guarda dados e mensagens em memória. Ela não emula a CDN nem suas invalidações e não é implantada na AWS.
 
-No modo local a busca é só por texto e o chat responde que precisa da loja na AWS. Para mexer na tela do chat, use `TREZE_ASSISTANT=demo npm run dev:aws`: roda o mesmo agente com um modelo de roteiro, que avisa no texto que é demonstração. Dá para testar a compra inteira escrevendo "coloca 2 Vaso Gota" e "fechar pedido". Nada é enviado ao Bedrock.
+No modo local a busca é só por texto e o chat responde que precisa da loja na AWS. Para usar o chat sem a AWS, rode `npm run demo`, como em [Teste em dois minutos](#teste-em-dois-minutos). Nada é enviado ao Bedrock.
 
 ## Testes e síntese
 
@@ -247,7 +276,7 @@ npm --prefix infra test
 npm run test:e2e
 ```
 
-O Playwright usa o Google Chrome instalado. Em Linux, pode usar `npx playwright install chromium` e `PW_CHANNEL=chromium npm run test:e2e`. Para usar o Edge, rode `$env:PW_CHANNEL = 'msedge'` no PowerShell ou `export PW_CHANNEL=msedge` no Bash antes de `npm run test:e2e`. A suíte de aplicação cobre regras, contratos HTTP, JSON-LD, páginas de produto, `sitemap.xml` e `robots.txt`; a de infraestrutura lê o template e o pacote do site; a do navegador percorre checkout, histórico, avaliações e o atendimento no modo de demonstração.
+O Playwright usa o Google Chrome instalado. Em Linux, pode usar `npx playwright install chromium` e `PW_CHANNEL=chromium npm run test:e2e`. Para usar o Edge, rode `$env:PW_CHANNEL = 'msedge'` no PowerShell ou `export PW_CHANNEL=msedge` no Bash antes de `npm run test:e2e`. A suíte de aplicação cobre regras, contratos HTTP, JSON-LD, páginas de produto, `sitemap.xml` e `robots.txt`; a de infraestrutura lê o template e o pacote do site; a do navegador percorre checkout, histórico, avaliações e a compra pelo chat no modo de demonstração. As três rodam no GitHub Actions a cada pull request e a cada mudança na `main`.
 
 ## Implantação e custos
 
@@ -272,6 +301,8 @@ A stack fica em `us-east-1`, a mesma da loja já publicada. Para outra região, 
 npm run endereco -- https://SEU-DOMINIO
 npm run deploy
 ```
+
+O primeiro comando altera arquivos do repositório; depois de conferir a loja no ar, faça commit deles.
 
 Os modelos do Bedrock (Nova 2 Lite e Titan Text Embeddings V2) são liberados na primeira chamada, sem pedido de acesso no console.
 

@@ -10,14 +10,15 @@ test("chat abre pelo botão, responde com link de produto e guarda a conversa", 
   await page.goto(`${demo}/produto-vaso-gota.html`);
   const abrir = page.locator("[data-chat-open]");
   await expect(abrir).toBeVisible();
+  await expect(abrir).toHaveAccessibleName("Comprar pelo chat");
   await abrir.click();
   const janela = page.locator("[data-chat]");
   await expect(janela).toBeVisible();
   await expect(
-    janela.getByRole("heading", { name: "Atendimento" }),
+    janela.getByRole("heading", { name: "Assistente de compras" }),
   ).toBeVisible();
 
-  const campo = janela.getByRole("textbox", { name: "Sua pergunta" });
+  const campo = janela.getByRole("textbox", { name: "Sua mensagem" });
   await expect(campo).toBeFocused();
   await campo.fill("Quero um vaso para presente");
   await page.keyboard.press("Enter");
@@ -81,7 +82,7 @@ test("compra inteira pelo chat, do carrinho ao número do pedido", async ({
   await page.goto(`${demo}/`);
   await page.locator("[data-chat-open]").click();
   const janela = page.locator("[data-chat]");
-  const campo = janela.getByRole("textbox", { name: "Sua pergunta" });
+  const campo = janela.getByRole("textbox", { name: "Sua mensagem" });
   const enviar = async (texto) => {
     await campo.fill(texto);
     await page.keyboard.press("Enter");
@@ -127,7 +128,7 @@ test("contato digitado continua no resumo quando o carrinho muda", async ({
   await page.goto(`${demo}/`);
   await page.locator("[data-chat-open]").click();
   const janela = page.locator("[data-chat]");
-  const campo = janela.getByRole("textbox", { name: "Sua pergunta" });
+  const campo = janela.getByRole("textbox", { name: "Sua mensagem" });
   const resumo = janela.getByRole("form", { name: "Resumo do pedido" });
   await campo.fill("coloca 1 Vaso Gota");
   await campo.press("Enter");
@@ -135,6 +136,13 @@ test("contato digitado continua no resumo quando o carrinho muda", async ({
   await campo.fill("pode fechar o pedido");
   await campo.press("Enter");
   await expect(resumo.getByRole("heading")).toBeFocused();
+  await expect(resumo.getByRole("heading")).toBeInViewport({ ratio: 1 });
+  await expect(resumo.getByText("Total sem frete")).toBeInViewport({
+    ratio: 1,
+  });
+  await expect(janela.locator(".chat__message--loja p").last()).toBeInViewport({
+    ratio: 1,
+  });
   await resumo.getByLabel("Nome completo").fill("Maria Teste");
   await resumo.getByLabel("E-mail").fill("maria.teste@example.com");
   await resumo.getByLabel("Telefone").fill("17999998888");
@@ -164,4 +172,34 @@ test("contato digitado continua no resumo quando o carrinho muda", async ({
   await expect(janela.locator(".chat__message--loja p").last()).toContainText(
     /Pedido #\S+ registrado/,
   );
+});
+
+test("compra pelos botões do chat, sem digitar o nome da peça", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${demo}/`);
+  await page.locator("[data-chat-open]").click();
+  const janela = page.locator("[data-chat]");
+  await janela.getByRole("button", { name: "Presente até R$ 60" }).click();
+  await page.screenshot({ path: "test-results/chat-abertura-390.png" });
+  const adicionar = janela.getByRole("button", {
+    name: /^Adicionar .+ ao carrinho$/,
+  });
+  await expect(adicionar).toHaveCount(3);
+  await adicionar.first().click();
+  await expect(page.locator("[data-cart-count]").first()).toHaveText("1");
+  await janela.getByRole("button", { name: "Ver meu carrinho" }).click();
+  await expect(janela.locator(".chat__message--loja p").last()).toContainText(
+    "Seu carrinho: 1 ×",
+  );
+  await page.reload();
+  await page.locator("[data-chat-open]").click();
+  await janela.getByRole("button", { name: "Fechar pedido" }).click();
+  await expect(
+    janela.getByRole("form", { name: "Resumo do pedido" }),
+  ).toBeVisible();
+  await expect(
+    janela.getByRole("button", { name: "Fechar pedido" }),
+  ).toHaveCount(0);
 });

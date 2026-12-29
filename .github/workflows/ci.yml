@@ -12,10 +12,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Baixar o código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Preparar o Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22.15.0"
           cache: npm
@@ -40,3 +40,6 @@ jobs:
 
       - name: Montar o pacote e sintetizar o template
         run: npm run prepare:aws
+
+      - name: Testes no navegador
+        run: npm run test:e2e

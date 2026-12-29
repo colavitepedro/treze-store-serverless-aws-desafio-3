@@ -2,10 +2,11 @@
   "name": "treze-store-desafio-3",
   "version": "0.1.0",
   "private": true,
-  "description": "Loja de peças impressas em 3D.",
+  "description": "Loja de peças impressas em 3D com agente de compras em Strands e Amazon Bedrock AgentCore.",
   "type": "module",
   "scripts": {
     "dev:aws": "node scripts/dev-aws.mjs",
+    "demo": "node scripts/dev-aws.mjs --demo",
     "build:lambda": "node scripts/build-lambda.mjs",
     "build:pages": "node scripts/build-product-pages.mjs",
     "test": "node --test test/*.test.js",

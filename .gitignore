@@ -1,13 +1,10 @@
 node_modules/
 .env
 .env.*
-!.env.example
 npm-debug.log*
 .DS_Store
 Thumbs.db
 coverage/
-/images/
-video/
 .vscode/
 .idea/
 *.log
@@ -15,7 +12,5 @@ dist/
 cdk.out/
 test-results/
 playwright-report/
-.data/
 cdk-outputs*.json
-treze-outputs*.json
 __pycache__/
