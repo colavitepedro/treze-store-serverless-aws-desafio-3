@@ -4,7 +4,7 @@ O enunciado pede um agente de compras com checkout conversacional, feito com Ama
 
 ![Três telas do chat: peças sugeridas com botão Adicionar, resumo do pedido com formulário de contato e número do pedido registrado](imagens/compra-pelo-chat.png)
 
-As telas acima são do modo de demonstração (`npm run demo`), que roda no computador com um modelo de roteiro. Por isso as mensagens começam com `[demonstração]`.
+As telas acima são do modo de demonstração (`npm run demo`), que roda no computador com um modelo simulado. Por isso as mensagens começam com `[demonstração]`.
 
 ## O ponto de partida
 
@@ -123,7 +123,7 @@ A stack é a `TrezeAgenteCompras`, em CDK, separada da stack do Desafio 2. O run
 
 ## O que foi testado e o que falta
 
-Os testes rodam a compra inteira com o Strands de verdade, o código da loja e um banco em memória. O modelo é de roteiro (`src/agent/scripted-model.js`): ele pede a ferramenta que o teste manda, inclusive as erradas. Isso prova as regras da compra, mas não mede como o Nova 2 Lite conversa.
+Os testes rodam a compra inteira com o Strands de verdade, o código da loja e um banco em memória. O modelo é simulado (`src/agent/scripted-model.js`): ele pede a ferramenta que o teste manda, inclusive as erradas. Isso prova as regras da compra, mas não mede como o Nova 2 Lite conversa.
 
 Falta publicar a stack e medir na AWS:
 

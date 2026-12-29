@@ -18,7 +18,7 @@ Um agente de compras com checkout conversacional, com Amazon Bedrock AgentCore e
 
 ![Três telas do chat: peças sugeridas com botão Adicionar, resumo do pedido com formulário de contato e número do pedido registrado](docs/imagens/compra-pelo-chat.png)
 
-As telas são do modo de demonstração, que roda no computador com um modelo de roteiro.
+As telas são do modo de demonstração, que roda no computador com um modelo simulado.
 
 [Como o Desafio 3 foi feito](docs/desafio-3.md) explica a compra passo a passo, as proteções, as escolhas e o que falta medir. O caminho também está [em um desenho](diagramas/compra-na-conversa.svg).
 
@@ -41,7 +41,7 @@ Abra `http://127.0.0.1:43100` e faça uma compra:
 6. Preencha nome, e-mail e telefone, com dados inventados, e toque em **Confirmar pedido**.
 7. Abra **Ver pedido** para acompanhar.
 
-O agente, o carrinho e o pedido usam o código da loja. Só o modelo é trocado por um roteiro com frases prontas, por isso as respostas começam com `[demonstração]`. Os dados ficam na memória e somem ao encerrar com Ctrl+C.
+O agente, o carrinho e o pedido usam o código da loja. Só o modelo é trocado por um simulado, com frases prontas, por isso as respostas começam com `[demonstração]`. Os dados ficam na memória e somem ao encerrar com Ctrl+C.
 
 ## O que o Desafio 2 pede
 
