@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "dev:aws": "node scripts/dev-aws.mjs",
+    "demo": "node scripts/dev-aws.mjs --demo",
     "build:lambda": "node scripts/build-lambda.mjs",
     "build:pages": "node scripts/build-product-pages.mjs",
     "test": "node --test test/*.test.js",

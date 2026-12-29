@@ -5,7 +5,8 @@ const port = Number(process.env.PORT ?? 43100);
 if (!Number.isInteger(port) || port < 1 || port > 65535)
   throw new Error("PORT inválida.");
 
-const demo = process.env.TREZE_ASSISTANT === "demo";
+const demo =
+  process.argv.includes("--demo") || process.env.TREZE_ASSISTANT === "demo";
 const app = await startLocalServer({
   port,
   ...(demo ? { createAssistant: createDemoAssistant } : {}),

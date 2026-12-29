@@ -18,6 +18,7 @@ const SUGGESTIONS = [
   "Algo para mesa de escritório",
   "Quanto tempo demora a entrega?",
 ];
+const CART_ACTIONS = ["Ver meu carrinho", "Fechar pedido"];
 
 function readState(storage) {
   try {
@@ -40,7 +41,7 @@ function saveState(storage, state) {
   } catch {}
 }
 
-function productLinks(products) {
+function productLinks(products, onAdd) {
   const list = document.createElement("ul");
   list.className = "chat__products";
   for (const product of products) {
@@ -53,6 +54,17 @@ function productLinks(products) {
     price.textContent = formatCurrency(product.price);
     link.append(name, price);
     item.append(link);
+    if (onAdd) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = "Adicionar";
+      button.setAttribute(
+        "aria-label",
+        `Adicionar ${product.name} ao carrinho`,
+      );
+      button.addEventListener("click", () => onAdd(product));
+      item.append(button);
+    }
     list.append(item);
   }
   return list;
@@ -122,13 +134,13 @@ function rememberOrder(id) {
   } catch {}
 }
 
-function messageElement({ from, text, products = [], order }) {
+function messageElement({ from, text, products = [], order, buy }, onAdd) {
   const item = document.createElement("li");
   item.className = `chat__message chat__message--${from}`;
   const bubble = document.createElement("p");
   bubble.textContent = text;
   item.append(bubble);
-  if (products.length) item.append(productLinks(products));
+  if (products.length) item.append(productLinks(products, buy && onAdd));
   if (order) item.append(orderLink(order));
   return item;
 }
@@ -150,16 +162,16 @@ export function openChat({ storage = globalThis.sessionStorage } = {}) {
   panel.innerHTML = `
     <header class="chat__header">
       <div>
-        <h2 id="chat-title">Atendimento</h2>
-        <p>Respostas automáticas com base no catálogo.</p>
+        <h2 id="chat-title">Assistente de compras</h2>
+        <p>Escolha, monte o carrinho e feche o pedido aqui.</p>
       </div>
-      <button type="button" class="chat__close" data-chat-close aria-label="Fechar atendimento">×</button>
+      <button type="button" class="chat__close" data-chat-close aria-label="Fechar assistente de compras">×</button>
     </header>
     <ol class="chat__log" data-chat-log aria-live="polite"></ol>
     <div class="chat__suggestions" data-chat-suggestions></div>
     <form class="chat__form" data-chat-form>
-      <label class="sr-only" for="chat-message">Sua pergunta</label>
-      <textarea id="chat-message" rows="2" maxlength="${MAX_LENGTH}" placeholder="Escreva sua pergunta" required></textarea>
+      <label class="sr-only" for="chat-message">Sua mensagem</label>
+      <textarea id="chat-message" rows="2" maxlength="${MAX_LENGTH}" placeholder="Escreva sua mensagem" required></textarea>
       <button type="submit" class="button button--primary">Enviar</button>
     </form>`;
 
@@ -170,12 +182,19 @@ export function openChat({ storage = globalThis.sessionStorage } = {}) {
   const suggestions = panel.querySelector("[data-chat-suggestions]");
 
   log.append(messageElement({ from: "loja", text: WELCOME }));
-  for (const message of state.messages) log.append(messageElement(message));
+  for (const message of state.messages)
+    log.append(messageElement(message, addProduct));
+
+  function addProduct({ name }) {
+    ask(`Coloca 1 ${name} no carrinho`);
+  }
 
   function renderSuggestions() {
+    const started = state.messages.length > 0;
     suggestions.replaceChildren();
-    suggestions.hidden = state.messages.length > 0;
-    for (const text of SUGGESTIONS) {
+    suggestions.hidden =
+      started && (Boolean(state.checkout) || !getCartSummary().itemCount);
+    for (const text of started ? CART_ACTIONS : SUGGESTIONS) {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "chip chip--ghost";
@@ -186,7 +205,7 @@ export function openChat({ storage = globalThis.sessionStorage } = {}) {
   }
 
   function add(message, { keep = true } = {}) {
-    const element = messageElement(message);
+    const element = messageElement(message, addProduct);
     log.append(element);
     log.scrollTop = log.scrollHeight;
     if (keep) {
@@ -206,7 +225,9 @@ export function openChat({ storage = globalThis.sessionStorage } = {}) {
     if (!checkout) return;
     const card = checkoutElement(checkout, contact, confirmOrder);
     log.append(card);
-    card.scrollIntoView({ block: "nearest" });
+    const answer = card.previousElementSibling;
+    log.scrollTop +=
+      answer.getBoundingClientRect().top - log.getBoundingClientRect().top - 12;
     card.querySelector("h3").focus({ preventScroll: true });
   }
 
@@ -260,6 +281,7 @@ export function openChat({ storage = globalThis.sessionStorage } = {}) {
           name,
           price,
         })),
+        buy: !reply.cart,
         ...(reply.order ? { order: { id: reply.order.id } } : {}),
       });
       showCheckout(reply.checkout);
@@ -281,6 +303,8 @@ export function openChat({ storage = globalThis.sessionStorage } = {}) {
       busy = false;
       send.disabled = false;
       if (confirmButton) confirmButton.disabled = false;
+      renderSuggestions();
+      if (!state.checkout) log.scrollTop = log.scrollHeight;
       if (!panel.contains(document.activeElement) || !state.checkout)
         input.focus();
     }
